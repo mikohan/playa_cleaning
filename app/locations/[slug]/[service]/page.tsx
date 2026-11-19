@@ -69,6 +69,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: url },
+    // Hidden from Google until the page has real local material (see CityInfo.localReady)
+    robots: city.localReady ? undefined : { index: false, follow: true },
     openGraph: { title, description, url, siteName: "Playa Cleaning", images: [{ url: `${SITE}/og-image.jpg` }], locale: "en_US", type: "website" },
   }
 }

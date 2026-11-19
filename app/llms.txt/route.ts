@@ -45,7 +45,7 @@ export async function GET() {
     ...Object.values(LANDING_PAGES).map((p) => `- [${p.name}](${SITE}/services/${p.slug})`),
     "",
     "## Cities",
-    ...Object.values(CITIES).flatMap((c) => [
+    ...Object.values(CITIES).filter((c) => c.localReady).flatMap((c) => [
       `- [Move-in cleaning in ${c.name}](${SITE}/locations/${c.slug}/move-in-cleaning)`,
       `- [Deep cleaning in ${c.name}](${SITE}/locations/${c.slug}/deep-cleaning)`,
     ]),

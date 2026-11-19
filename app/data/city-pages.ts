@@ -20,6 +20,13 @@ export interface CityInfo {
   /** Area-specific question for both pages */
   localFaq: { question: string; answer: string }
   nearby: string[]
+  /**
+   * true once the page has real local material (jobs, photos, reviews
+   * from this city). Until then the page is noindex and out of the sitemap,
+   * so Google does not see near-identical city pages (doorway rule).
+   * When you flip this, also remove the city from next-sitemap.config.js.
+   */
+  localReady: boolean
 }
 
 export const CITIES: Record<string, CityInfo> = {
@@ -39,6 +46,7 @@ export const CITIES: Record<string, CityInfo> = {
         "Yes. Playa Vista is home base for Playa Cleaning, so every part of 90094 is in my area.",
     },
     nearby: ["westchester", "marina-del-rey", "culver-city"],
+    localReady: false,
   },
   "santa-monica": {
     slug: "santa-monica",
@@ -55,6 +63,7 @@ export const CITIES: Record<string, CityInfo> = {
       answer: "All of Santa Monica: 90401, 90402, 90403, 90404 and 90405.",
     },
     nearby: ["marina-del-rey", "culver-city", "playa-vista"],
+    localReady: false,
   },
   "culver-city": {
     slug: "culver-city",
@@ -71,6 +80,7 @@ export const CITIES: Record<string, CityInfo> = {
       answer: "Yes, houses and apartments in both 90230 and 90232.",
     },
     nearby: ["playa-vista", "westchester", "santa-monica"],
+    localReady: false,
   },
   "marina-del-rey": {
     slug: "marina-del-rey",
@@ -88,6 +98,7 @@ export const CITIES: Record<string, CityInfo> = {
         "Yes. Leave a key or fob with the front desk and add me as a guest, and I'll check in there.",
     },
     nearby: ["playa-vista", "santa-monica", "westchester"],
+    localReady: false,
   },
   westchester: {
     slug: "westchester",
@@ -104,6 +115,7 @@ export const CITIES: Record<string, CityInfo> = {
       answer: "Yes, all of 90045, near LMU and LAX too.",
     },
     nearby: ["playa-vista", "culver-city", "marina-del-rey"],
+    localReady: false,
   },
   "redondo-beach": {
     slug: "redondo-beach",
@@ -120,6 +132,7 @@ export const CITIES: Record<string, CityInfo> = {
       answer: "Yes, both 90277 and 90278.",
     },
     nearby: ["westchester", "playa-vista"],
+    localReady: false,
   },
 }
 

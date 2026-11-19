@@ -62,6 +62,13 @@ const nextConfig = {
         permanent: true,
       },
 
+      // 0.8. Apartment size pages were merged into apartment cleaning (near-duplicate pages)
+      ...["studio", "1-bedroom", "2-bedroom", "3-bedroom"].map((size) => ({
+        source: `/services/${size}-apartment-cleaning`,
+        destination: "/services/apartment-cleaning",
+        permanent: true,
+      })),
+
       // 1. FIX SERVICE SLUG MISMATCHES (Old/Short -> New Strapi Slugs)
       {
         source: "/services/maid-service/(.+)",

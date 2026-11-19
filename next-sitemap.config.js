@@ -16,6 +16,14 @@ const config = {
     "/manifest.json",
     "/apple-icon.png",
     "/icon*",
+    // City + service pages stay out until CityInfo.localReady is true
+    // (app/data/city-pages.ts). Remove a city here when you flip it.
+    "/locations/playa-vista/*",
+    "/locations/santa-monica/*",
+    "/locations/culver-city/*",
+    "/locations/marina-del-rey/*",
+    "/locations/westchester/*",
+    "/locations/redondo-beach/*",
   ],
 }
 

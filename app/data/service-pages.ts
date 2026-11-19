@@ -6,15 +6,14 @@
  * Voice: Alicia, first person, plain words, only real facts.
  */
 import { ServiceType } from "@/lib/booking"
-import { fromPrice, priceFor } from "@/lib/service-pricing"
+import { fromPrice } from "@/lib/service-pricing"
 import {
-  FREQUENCY_DISCOUNTS,
   HOME_TYPES,
   PRICING_ADDONS,
   baseCleaningScope,
   deepCleaningScope,
 } from "@/app/data/pricing"
-import { DEPOSIT_AMOUNT, FREE_WINDOWS_WHEN_INCLUDED } from "@/lib/booking"
+import { FREE_WINDOWS_WHEN_INCLUDED } from "@/lib/booking"
 
 /** Price of an extra from the scope lists in pricing.ts, by name */
 function extra(name: string): number {
@@ -26,8 +25,6 @@ function extra(name: string): number {
 const CABINETS = () => PRICING_ADDONS.addons.cabinets.price
 const pct = (n: number) => `${Math.round(n * 100)}%`
 const HOUSE = pct(HOME_TYPES.house.multiplier - 1)
-const WEEKLY = pct(FREQUENCY_DISCOUNTS.WEEKLY)
-const BIWEEKLY = pct(FREQUENCY_DISCOUNTS.BIWEEKLY)
 import type { RelatedLink } from "@/components/service-blocks/RelatedLinks"
 
 type Faq = { question: string; answer: string }
@@ -39,12 +36,6 @@ export interface ServiceExtra {
   related: RelatedLink[]
 }
 
-const SIZE_LINKS: RelatedLink[] = [
-  { href: "/services/studio-apartment-cleaning", label: "Studio cleaning" },
-  { href: "/services/1-bedroom-apartment-cleaning", label: "1-bedroom cleaning" },
-  { href: "/services/2-bedroom-apartment-cleaning", label: "2-bedroom cleaning" },
-  { href: "/services/3-bedroom-apartment-cleaning", label: "3-bedroom cleaning" },
-]
 const SITUATION_LINKS: RelatedLink[] = [
   { href: "/services/after-party-cleaning", label: "After-party cleaning" },
   { href: "/services/before-baby-cleaning", label: "Cleaning before a baby" },
@@ -91,19 +82,19 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     priceType: "standard",
     answer: () =>
       `Regular cleaning keeps a home clean week to week: floors, dust, kitchen counters and stovetop, the sink, bathrooms, beds and trash. It starts at $${fromPrice("standard")} for a 1-bedroom apartment. Weekly and every-other-week plans cost less per visit, and you pay after the cleaning.`,
-    related: [...MAIN_LINKS.filter((l) => !l.href.endsWith("/standard-cleaning")), ...SIZE_LINKS],
+    related: [...MAIN_LINKS.filter((l) => !l.href.endsWith("/standard-cleaning")), ...SITUATION_LINKS],
   },
   "house-cleaning": {
     priceType: "standard",
     answer: () =>
       `House cleaning covers every room: floors, dust, the kitchen, bathrooms, beds and trash, the same list as an apartment, sized for a house. A regular house clean starts at $${fromPrice("standard", "house")} and a deep clean at $${fromPrice("deep", "house")}. You pay after the cleaning.`,
-    related: [...MAIN_LINKS, ...SIZE_LINKS],
+    related: [...MAIN_LINKS, ...SITUATION_LINKS],
   },
   "apartment-cleaning": {
     priceType: "standard",
     answer: () =>
       `Apartment cleaning starts at $${fromPrice("standard")} for a studio or 1-bedroom, and a deep clean at $${fromPrice("deep")}. I bring all the supplies and a HEPA vacuum, and you pay after the cleaning.`,
-    related: [...SIZE_LINKS, ...MAIN_LINKS],
+    related: [...MAIN_LINKS, ...SITUATION_LINKS],
   },
   "same-day-cleaning": {
     priceType: "standard",
@@ -151,79 +142,7 @@ export interface LandingPage {
   related: RelatedLink[]
 }
 
-const p = priceFor
-
-function sizePage(
-  slug: string,
-  label: string,
-  beds: string,
-  baths: string[],
-  nameShort: string
-): LandingPage {
-  const reg = () => baths.map((b) => `$${p("standard", beds, b)} (${beds} bed / ${b} bath)`).join(" or ")
-  const deep = () => baths.map((b) => `$${p("deep", beds, b)}`).join(" or ")
-  return {
-    slug,
-    name: `${label} Cleaning`,
-    metaTitle: `${label} Cleaning in Los Angeles | Playa Cleaning`,
-    metaDescription: () =>
-      `${label} cleaning on the LA Westside from $${p("standard", beds, baths[0])}. Regular or deep clean, all supplies included, pay after the cleaning. Rated 4.9 on Google.`,
-    h1: `${label} Cleaning in Los Angeles`,
-    sub: `Regular and deep cleaning for ${nameShort}s on the Westside, done by Alicia herself.`,
-    answer: () =>
-      `A regular clean of a ${nameShort} costs ${reg()}, and a deep clean ${deep()}. A house of the same size costs ${HOUSE} more. I bring every supply and a HEPA vacuum, and you pay after the cleaning.`,
-    priceType: "standard",
-    scopeSlug: "standard-cleaning",
-    cta: "standard",
-    sections: [
-      {
-        h2: `Regular or deep clean for your ${nameShort}?`,
-        paragraphs: [
-          () =>
-            `If your ${nameShort} had a professional clean in the last month or two, a regular clean keeps it that way: floors, dust, the kitchen, the bathroom, beds and trash.`,
-          () =>
-            `If it has been longer, or it's your first visit with me, book a deep clean. I add the parts a regular clean skips: baseboards by hand, door frames and switches, inside the oven and fridge, tile and grout, and up to ${FREE_WINDOWS_WHEN_INCLUDED} interior windows. After one deep clean, regular visits keep it easy.`,
-        ],
-      },
-      {
-        h2: "What makes the price",
-        paragraphs: [
-          () =>
-            `The price depends on bedrooms and bathrooms, and on whether it's an apartment or a house. Extras like inside cabinets, blinds or a patio are added in the calculator, so you see the full price before you book. Weekly plans save ${WEEKLY} and every-other-week plans save ${BIWEEKLY}.`,
-        ],
-      },
-    ],
-    faq: () => [
-      {
-        question: `How much does it cost to clean a ${nameShort}?`,
-        answer: `A regular clean costs ${reg()}. A deep clean costs ${deep()}. Houses cost ${HOUSE} more than apartments of the same size.`,
-      },
-      {
-        question: "Do I need to be home?",
-        answer:
-          "No. Many clients give a key, a door code or leave a key with the front desk. We agree on it when we confirm the date.",
-      },
-      {
-        question: "Do you bring the supplies?",
-        answer:
-          "Yes. I bring all supplies, microfiber cloths and a HEPA vacuum. You don't need to have anything ready.",
-      },
-      {
-        question: "When do I pay?",
-        answer:
-          `After the cleaning. You can also leave a $${DEPOSIT_AMOUNT} deposit or pay in full when you book. Cancel at least a day before and there is no charge.`,
-      },
-    ],
-    related: [...SIZE_LINKS.filter((l) => !l.href.includes(slug)), ...MAIN_LINKS],
-  }
-}
-
 export const LANDING_PAGES: Record<string, LandingPage> = {
-  "studio-apartment-cleaning": sizePage("studio-apartment-cleaning", "Studio Apartment", "1", ["1"], "studio"),
-  "1-bedroom-apartment-cleaning": sizePage("1-bedroom-apartment-cleaning", "1-Bedroom Apartment", "1", ["1", "2"], "1-bedroom apartment"),
-  "2-bedroom-apartment-cleaning": sizePage("2-bedroom-apartment-cleaning", "2-Bedroom Apartment", "2", ["1", "2"], "2-bedroom apartment"),
-  "3-bedroom-apartment-cleaning": sizePage("3-bedroom-apartment-cleaning", "3-Bedroom Apartment", "3", ["2", "3"], "3-bedroom apartment"),
-
   "after-party-cleaning": {
     slug: "after-party-cleaning",
     name: "After-Party Cleaning",
