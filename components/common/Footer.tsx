@@ -182,6 +182,24 @@ export const Footer = ({ services }: FooterProps) => {
               >
                 Recent Jobs
               </Link>
+              <Link
+                href="/reviews"
+                className="transition-colors hover:text-blue-400"
+              >
+                Reviews
+              </Link>
+              <Link
+                href="/guarantee"
+                className="transition-colors hover:text-blue-400"
+              >
+                Our Guarantee
+              </Link>
+              <Link
+                href="/guides"
+                className="transition-colors hover:text-blue-400"
+              >
+                Cleaning Guides
+              </Link>
 
               {/* Verified Physical Office / Mailing Location */}
               <div className="mt-4 flex flex-col items-center gap-2 border-t border-background/10 pt-4 text-xs text-background/70 md:items-start">

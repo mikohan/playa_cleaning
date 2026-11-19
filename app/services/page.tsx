@@ -7,6 +7,8 @@ import { strapiRequest } from "@/lib/strapi"
 import { StrapiResponse, ServiceData } from "@/app/types/serviceTypes"
 import { LocationTicker } from "@/components/cleaning/LocationTicker"
 import { BUSINESS_ID, businessRef } from "@/lib/business-schema"
+import { LANDING_PAGES } from "@/app/data/service-pages"
+import { RelatedLinks } from "@/components/service-blocks/RelatedLinks"
 
 // ─────────────────────────────────────────────────────────────
 // 1. MAXIMUM SEO METADATA INFUSION - SANITIZED FOR POLICY SAFETY
@@ -149,6 +151,11 @@ export default async function ServicesListPage() {
       </section>
 
       <LocationTicker />
+
+      <RelatedLinks
+        title="By home size and situation"
+        links={Object.values(LANDING_PAGES).map((p) => ({ href: `/services/${p.slug}`, label: p.name }))}
+      />
 
       <CalculatorCTA />
     </main>

@@ -83,7 +83,7 @@ export interface Quote {
   total: number
 }
 
-const FREE_WINDOWS_WHEN_INCLUDED = 5
+export const FREE_WINDOWS_WHEN_INCLUDED = 5
 
 export function isIncluded(type: ServiceType, addon: string): boolean {
   return INCLUSIONS[type]?.includes(addon) ?? false

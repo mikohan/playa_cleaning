@@ -263,6 +263,7 @@ export function getScopeBySlug(slug: string) {
     case "maid-servce":
       return baseCleaningScope
     case "move-out-cleaning":
+    case "move-in-cleaning":
       return deepCleaningScope
 
     default:

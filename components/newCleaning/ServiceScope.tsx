@@ -26,7 +26,7 @@ export const ServiceScope = ({
         <div className="mb-20 text-center">
           <h2 className="mb-4 text-4xl font-black text-foreground md:text-5xl">
             {serviceSlug.includes("cleaning")
-              ? `What's included in our ${serviceSlug.replace("-", " ")}?`
+              ? `What's included in our ${serviceSlug.replace(/-/g, " ")}?`
               : "What's included in the service?"}
           </h2>
           <p className="text-xl font-medium text-muted-foreground">

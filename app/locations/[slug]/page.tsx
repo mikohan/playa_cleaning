@@ -22,6 +22,8 @@ import { BreadCrumbsUniversal } from "@/components/common/BreadCrumbsUniversal"
 import { getProjectsByLocation } from "@/lib/projects"
 import { RecentJobs } from "@/components/projects/RecentJobs"
 import { businessRef, GOOGLE_RATING } from "@/lib/business-schema"
+import { CITIES } from "@/app/data/city-pages"
+import { RelatedLinks } from "@/components/service-blocks/RelatedLinks"
 
 const STRAPI_URL = process.env.STRAPI_URL || "https://cms.playacleaning.com"
 
@@ -382,6 +384,16 @@ export default async function LocationPage({
         />
 
         <CallToAction />
+
+        {CITIES[location.slug] && (
+          <RelatedLinks
+            title={`Popular in ${location.city_name}`}
+            links={[
+              { href: `/locations/${location.slug}/move-in-cleaning`, label: `Move-in cleaning in ${location.city_name}` },
+              { href: `/locations/${location.slug}/deep-cleaning`, label: `Deep cleaning in ${location.city_name}` },
+            ]}
+          />
+        )}
 
         <section>
           <LocationNeighbors

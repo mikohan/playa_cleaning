@@ -22,6 +22,15 @@ import { WhyMeVideo } from "@/components/cleaning/WhyMeVideo"
 import { getProjectsByService } from "@/lib/projects"
 import { RecentJobs } from "@/components/projects/RecentJobs"
 import { BUSINESS_ID, businessRef } from "@/lib/business-schema"
+import { LANDING_PAGES, SERVICE_EXTRAS, landingSlugs } from "@/app/data/service-pages"
+import { LandingServicePage } from "@/components/service-blocks/LandingServicePage"
+import { QuickAnswer } from "@/components/service-blocks/QuickAnswer"
+import { PriceFrom } from "@/components/service-blocks/PriceFrom"
+import { TrustStrip } from "@/components/service-blocks/TrustStrip"
+import { ServiceVideo } from "@/components/service-blocks/ServiceVideo"
+import { RelatedLinks } from "@/components/service-blocks/RelatedLinks"
+import { faqNode } from "@/components/service-blocks/faq-schema"
+import { fromPrice } from "@/lib/service-pricing"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -34,6 +43,28 @@ const STRAPI_URL = process.env.STRAPI_URL || "https://cms.playacleaning.com"
 // ─────────────────────────────────────────────────────────────
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+
+  // Size and situation pages: content lives in app/data/service-pages.ts
+  const landing = LANDING_PAGES[slug]
+  if (landing) {
+    const url = `https://playacleaning.com/services/${slug}`
+    const description = landing.metaDescription()
+    return {
+      title: { absolute: landing.metaTitle },
+      description,
+      alternates: { canonical: url },
+      openGraph: {
+        title: landing.metaTitle,
+        description,
+        url,
+        siteName: "Playa Cleaning",
+        images: [{ url: "https://playacleaning.com/og-image.jpg" }],
+        locale: "en_US",
+        type: "website",
+      },
+    }
+  }
+
   const service = await getServiceBySlug(slug)
 
   if (!service) return { title: "Service Not Found" }
@@ -98,7 +129,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export async function generateStaticParams() {
   const slugs = await getAllServiceSlugs()
-  return slugs.map((slug) => ({ slug }))
+  return [...slugs, ...landingSlugs()].map((slug) => ({ slug }))
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -106,8 +137,12 @@ export async function generateStaticParams() {
 // ─────────────────────────────────────────────────────────────
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params
+  const landing = LANDING_PAGES[slug]
+  if (landing) return <LandingServicePage page={landing} />
+
   const service = await getServiceBySlug(slug)
   const services = await getAllServices()
+  const extra = SERVICE_EXTRAS[slug]
   const recentJobs = await getProjectsByService(slug, 4)
 
   if (!service) permanentRedirect("/services")
@@ -129,7 +164,7 @@ export default async function ServicePage({ params }: Props) {
   }
 
   // Dynamic assignment aligned directly with your configuration constants
-  const professionalName = isCarpetService ? "Vlad V." : `${ownerName} V.`
+  const professionalName = `${ownerName} V.`
 
   // ─────────────────────────────────────────────────────────────
   // Error-Free Nested Google-Validated Local Schema
@@ -163,10 +198,24 @@ export default async function ServicePage({ params }: Props) {
                   "@id": BUSINESS_ID,
                 },
               },
+              ...(extra?.priceType
+                ? {
+                    priceCurrency: "USD",
+                    price: fromPrice(extra.priceType),
+                    priceSpecification: {
+                      "@type": "PriceSpecification",
+                      minPrice: fromPrice(extra.priceType),
+                      priceCurrency: "USD",
+                    },
+                  }
+                : {}),
             },
           ],
         },
       },
+      ...(service.faq_service?.length
+        ? [faqNode(`https://playacleaning.com/services/${slug}/#faq`, service.faq_service)]
+        : []),
       {
         "@type": "BreadcrumbList",
         "@id": `https://playacleaning.com/services/${slug}/#breadcrumb`,
@@ -194,10 +243,8 @@ export default async function ServicePage({ params }: Props) {
     ],
   }
 
-  let showIncludes = false
-  if (slug === "deep-cleaning" || slug === "maid-service") {
-    showIncludes = true
-  }
+  // The room-by-room list fits every home-cleaning service
+  const showIncludes = !/carpet|upholstery|commercial|post-construction/.test(slug)
 
   const video_url = service.video?.url
     ? `${STRAPI_URL}${service.video.url}`
@@ -224,16 +271,28 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </section>
 
+        {extra && <QuickAnswer title="Quick answer" text={extra.answer()} />}
+        <TrustStrip />
+
         <section className="flex h-24 items-center md:h-48">
           <ServiceTicker services={services} />
         </section>
 
+        {extra?.priceType && <PriceFrom type={extra.priceType} />}
+
         {showIncludes && <ServiceScope serviceSlug={slug} />}
 
-        {video_url && (
+        {video_url ? (
           <section>
             <WhyMeVideo video={video_url} />
           </section>
+        ) : (
+          !isCarpetService && (
+            <ServiceVideo
+              title="See how I clean"
+              text="I'm Alicia, the owner of Playa Cleaning. I clean every home myself, with professional supplies and a HEPA vacuum, and I take my time on the details most cleaners skip."
+            />
+          )
         )}
 
         <Testimonials />
@@ -268,6 +327,8 @@ export default async function ServicePage({ params }: Props) {
         {service.faq_service && service.faq_service.length > 0 && (
           <LocationFAQ serviceName={service.name} items={service.faq_service} />
         )}
+
+        {extra && <RelatedLinks title="Related services" links={extra.related} />}
 
         <CalculatorCTA />
       </main>
