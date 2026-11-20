@@ -95,8 +95,66 @@ export const PRICING_ADDONS = {
 }
 
 // --- SCOPES ---
+// The "what's included" lists on service pages. Prices of extras come from
+// PRICING_ADDONS (what the calculator charges), and which add-ons a service
+// includes comes from INCLUSIONS, so the lists always match the calculator.
+// Extras the calculator doesn't sell have their price here.
 
-export const baseCleaningScope = {
+export const FREE_WINDOWS_WHEN_INCLUDED = 5
+
+export const INCLUSIONS: Record<string, string[]> = {
+  standard: [],
+  deep: ["oven", "windows", "fridge"],
+  move: ["oven", "windows", "fridge", "moveAppliances"],
+}
+
+type AddonKey = keyof typeof PRICING_ADDONS.addons
+
+export interface ScopeItem {
+  name: string
+  price: number
+  unit: string
+  addon?: AddonKey
+}
+export interface ScopeSection {
+  title: string
+  included: string[]
+  extras: ScopeItem[]
+}
+export type Scope = Record<string, ScopeSection>
+
+function addon(key: AddonKey, unit = "", name?: string): ScopeItem {
+  const a = PRICING_ADDONS.addons[key]
+  return { name: name ?? a.label, price: a.price, unit, addon: key }
+}
+
+/** How an add-on reads in the "included" list when the service includes it */
+const INCLUDED_TEXT: Partial<Record<AddonKey, string>> = {
+  windows: `Interior windows (up to ${FREE_WINDOWS_WHEN_INCLUDED})`,
+  fridge: "Inside fridge & freezer",
+  oven: "Inside oven",
+  moveAppliances: "Fridge & stove pulled out, cleaned behind and under",
+}
+
+/** Moves the add-ons a service includes from "extras" to "included". */
+function forService(scope: Scope, type: string): Scope {
+  const inc = INCLUSIONS[type] ?? []
+  return Object.fromEntries(
+    Object.entries(scope).map(([key, sec]) => {
+      const moved = sec.extras.filter((e) => e.addon && inc.includes(e.addon))
+      return [
+        key,
+        {
+          ...sec,
+          included: [...sec.included, ...moved.map((e) => INCLUDED_TEXT[e.addon!] ?? e.name)],
+          extras: sec.extras.filter((e) => !moved.includes(e)),
+        },
+      ]
+    })
+  )
+}
+
+const standardList: Scope = {
   general: {
     title: "Entire Apartment",
     included: [
@@ -109,11 +167,12 @@ export const baseCleaningScope = {
       "Take out the trash",
     ],
     extras: [
-      { name: "Interior Windows", price: 15, unit: "per window" },
-      { name: "Hand-Wipe Blinds", price: 20, unit: "per window" },
-      { name: "Change Bed Linen", price: 20, unit: "per bed" },
-      { name: "Ceiling Fan", price: 10, unit: "ea" },
-      { name: "Baseboards", price: 15, unit: "per room" },
+      addon("windows", "per window"),
+      addon("blinds", "per window"),
+      addon("linen", "per bed"),
+      addon("ceilingFan", "ea"),
+      addon("baseboards", "per room"),
+      addon("pets"),
       { name: "Pet Hair Removal", price: 35, unit: "" },
       { name: "Ironing", price: 40, unit: "per hour" },
     ],
@@ -127,12 +186,7 @@ export const baseCleaningScope = {
       "Wipe dining table",
       "Wash a load of dishes",
     ],
-    extras: [
-      { name: "Inside Fridge", price: 35, unit: "" },
-      { name: "Inside Oven", price: 35, unit: "" },
-      { name: "Inside Microwave", price: 15, unit: "" },
-      { name: "Inside Cabinets", price: 45, unit: "" },
-    ],
+    extras: [addon("fridge"), addon("oven"), addon("microwave"), addon("cabinets")],
   },
   bathroom: {
     title: "Bathroom & Toilet",
@@ -143,13 +197,13 @@ export const baseCleaningScope = {
       "Clean the bidet",
     ],
     extras: [
-      { name: "Limescale Removal", price: 40, unit: "" },
+      addon("limescale", "", "Limescale Removal"),
       { name: "Clean Pet Litter Box", price: 15, unit: "" },
     ],
   },
 }
 
-export const deepCleaningScope = {
+const deepList: Scope = {
   general: {
     title: "Living Space Restoration",
     included: [
@@ -163,9 +217,11 @@ export const deepCleaningScope = {
       "Vacuum under accessible furniture",
     ],
     extras: [
+      addon("windows", "per window"),
+      addon("blinds", "per window"),
+      addon("pets"),
       { name: "Wall Washing", price: 60, unit: "per hour" },
       { name: "HVAC Vent Sanitization", price: 10, unit: "per vent" },
-      { name: "Window Blind Restoration", price: 25, unit: "per set" },
     ],
   },
   kitchen: {
@@ -180,9 +236,10 @@ export const deepCleaningScope = {
       "Trash can interior sanitized",
     ],
     extras: [
-      { name: "Inside Oven (Heavy Duty)", price: 45, unit: "" },
-      { name: "Inside Fridge & Freezer", price: 40, unit: "" },
-      { name: "Inside Cabinets (Emptying required)", price: 50, unit: "" },
+      addon("oven"),
+      addon("fridge"),
+      addon("moveAppliances"),
+      addon("cabinets", "", "Inside Cabinets (emptied first)"),
     ],
   },
   bathroom: {
@@ -201,6 +258,10 @@ export const deepCleaningScope = {
     ],
   },
 }
+
+export const baseCleaningScope = forService(standardList, "standard")
+export const deepCleaningScope = forService(deepList, "deep")
+export const moveCleaningScope = forService(deepList, "move")
 
 export const upholsteryScope = {
   sofa: {
@@ -257,15 +318,11 @@ export function getScopeBySlug(slug: string) {
     case "carpet-cleaning":
     case "sofa-cleaning":
       return upholsteryScope
-
     case "deep-cleaning":
       return deepCleaningScope
-    case "maid-servce":
-      return baseCleaningScope
     case "move-out-cleaning":
     case "move-in-cleaning":
-      return deepCleaningScope
-
+      return moveCleaningScope
     default:
       return baseCleaningScope
   }
@@ -304,9 +361,3 @@ export const DEEP_CLEANING_ADDONS = [
     desc: "Hand-scrubbed finish",
   },
 ] as const
-// Add this back to app/data/pricing.ts
-export const INCLUSIONS: Record<string, string[]> = {
-  standard: [],
-  deep: ["oven", "windows", "fridge"],
-  move: ["oven", "windows", "fridge", "moveAppliances"],
-}

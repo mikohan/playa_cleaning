@@ -179,7 +179,7 @@ export const CITIES: Record<string, CityInfo> = {
       ],
       reviews: ["Valeria Fekete", "Howard Fleischer", "Shushan Arakelyan"],
     },
-    nearby: ["marina-del-rey", "culver-city", "playa-vista"],
+    nearby: ["venice", "marina-del-rey", "culver-city", "playa-vista"],
     localReady: true,
   },
 
@@ -321,7 +321,7 @@ export const CITIES: Record<string, CityInfo> = {
       ],
       reviews: ["Ira Koroleva", "Whithney Paqui", "Sara S."],
     },
-    nearby: ["playa-vista", "santa-monica", "westchester"],
+    nearby: ["venice", "playa-vista", "santa-monica", "westchester"],
     localReady: true,
   },
 

@@ -5,6 +5,7 @@
  */
 import { z } from "zod"
 import {
+  FREE_WINDOWS_WHEN_INCLUDED,
   HOME_TYPES,
   HomeType,
   INCLUSIONS,
@@ -83,7 +84,7 @@ export interface Quote {
   total: number
 }
 
-export const FREE_WINDOWS_WHEN_INCLUDED = 5
+export { FREE_WINDOWS_WHEN_INCLUDED }
 
 export function isIncluded(type: ServiceType, addon: string): boolean {
   return INCLUSIONS[type]?.includes(addon) ?? false
