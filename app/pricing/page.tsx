@@ -60,7 +60,7 @@ export default function Page() {
   return (
     <div className="font-jakarta">
       <BreadCrumbsUniversal />
-      <CleaningPricing />
+      <CleaningPricing titleAs="h1" />
       <LogoTicker />
       <ServiceScope />
       <BenefitsSection />

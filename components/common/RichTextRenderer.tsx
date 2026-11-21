@@ -6,7 +6,10 @@ export function RichTextRenderer({ content }: { content: string }) {
   return (
     // The 'prose' class now has real HTML tags to style!
     <div className="prose prose-slate dark:prose-invert">
-      <ReactMarkdown>{content}</ReactMarkdown>
+      {/* Pages already have their own H1, so a CMS level-1 heading renders as H2 */}
+      <ReactMarkdown components={{ h1: ({ children }) => <h2>{children}</h2> }}>
+        {content}
+      </ReactMarkdown>
     </div>
   )
 }

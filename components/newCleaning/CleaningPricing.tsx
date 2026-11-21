@@ -27,7 +27,8 @@ const deepRows = [
   { label: "4 Bed 3 Bath", price: PRICING_MATRICES.DEEP["4"]["3"] },
 ]
 
-export function CleaningPricing() {
+/** titleAs="h1" on /pricing, where this table is the page's main heading */
+export function CleaningPricing({ titleAs: Title = "h2" }: { titleAs?: "h1" | "h2" }) {
   return (
     <div className="space-y-32 py-20">
       {/* 1. REGULAR CLEANING - RECURRING FREQUENCY TABLE */}
@@ -36,9 +37,9 @@ export function CleaningPricing() {
           <div className="inline-flex items-center gap-2 rounded-full bg-primary-blue/10 px-4 py-1.5 text-[10px] font-black tracking-[0.2em] text-primary-blue-dark uppercase">
             <CalendarDays size={14} /> Subscription Maintenance
           </div>
-          <h2 className="mt-6 text-3xl font-bold tracking-tighter [word-spacing:0.15em] md:text-5xl">
+          <Title className="mt-6 text-3xl font-bold tracking-tighter [word-spacing:0.15em] md:text-5xl">
             Regular <span className="text-primary-blue">Maid</span> Plans
-          </h2>
+          </Title>
           {/* The Round Image with Double Border */}
           <div className="absolute hidden md:-top-8 md:right-1/5 md:block md:h-24 md:w-24">
             <div className="relative h-full w-full rounded-full border-2 border-white shadow-xl md:border-4">

@@ -64,7 +64,7 @@ export const ModalVideo = () => {
       <dialog ref={modal} className="modal font-blauerRegular">
         <div className="w-full max-w-md rounded-2xl bg-white p-8">
           <h2 className="font-blauerMedium text-couchDarkBlue mb-6 text-center text-2xl">
-            Watch Video about my cleanig process
+            Watch Video about my cleaning process
           </h2>
 
           <div className="h-full w-auto space-y-5">
