@@ -15,7 +15,7 @@ import { WhyMeVideo } from "@/components/cleaning/WhyMeVideo"
 import { getFooterLocations } from "@/lib/get-locations"
 import { getHomepageProjects } from "@/lib/projects"
 import { RecentJobs } from "@/components/projects/RecentJobs"
-import { businessNode } from "@/lib/business-schema"
+import { businessRef } from "@/lib/business-schema"
 import { FAQ_DATA } from "@/app/data/home-faq"
 
 // ─────────────────────────────────────────────────────────────
@@ -121,7 +121,9 @@ export default async function Page() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        ...businessNode(),
+        // Same node as the sitewide one in layout.tsx (one @id, one rating);
+        // the homepage only adds its areas and skills to it.
+        ...businessRef,
         areaServed: dynamicAreas,
         knowsAbout: dynamicSkills,
       },

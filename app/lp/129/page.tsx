@@ -8,6 +8,8 @@ import { CallToAction } from "@/components/cleaning/CallToAction"
 
 // 2. SEO Metadata using the data object
 export const metadata: Metadata = {
+  // Ad landing page: stays out of Google search (also excluded from the sitemap)
+  robots: { index: false, follow: true },
   title: PREMIUM_OFFER_CONTENT.metadata.title,
   description: PREMIUM_OFFER_CONTENT.metadata.description,
   keywords: PREMIUM_OFFER_CONTENT.metadata.keywords,

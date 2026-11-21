@@ -43,8 +43,25 @@ const nextConfig = {
 
       // 0.5. HEDI COMPLIANCE PURGE: Permanently remove risky nested housing offer landing path
       {
-        source: "/services/premium-home-cleaning-offer/culver-city",
+        source: "/services/premium-home-cleaning-offer/:city",
         destination: "/services/house-cleaning",
+        permanent: true,
+      },
+      // Old city sub-pages of house cleaning (404 in Search Console) -> the service page
+      {
+        source: "/services/house-cleaning/(.+)",
+        destination: "/services/house-cleaning",
+        permanent: true,
+      },
+      // Old standalone URLs (404 in Search Console)
+      {
+        source: "/couch-cleaning",
+        destination: "/services/upholstery-cleaning",
+        permanent: true,
+      },
+      {
+        source: "/same-day-cleaning-los-angeles",
+        destination: "/services/same-day-cleaning",
         permanent: true,
       },
 
@@ -133,12 +150,10 @@ const nextConfig = {
         destination: "/services/post-construction-cleaning",
         permanent: true,
       },
-      // 4. THE JUNK CITY CATCH-ALL (The "Purge")
-      // If someone goes to /service-areas/burbank (not in your top 11),
-      // it sends them to your main location hub to prevent 404s.
+      // 4. Old /service-areas/<city> URLs -> the locations hub
       {
         source: "/service-areas/:path*",
-        destination: "/locations/marina-del-rey",
+        destination: "/locations",
         permanent: true,
       },
 
