@@ -202,7 +202,9 @@ export function projectJsonLd(p: Project) {
       description: v.caption || projectDescription(p),
       contentUrl: mediaUrl(v.url),
       thumbnailUrl: imageUrls[0] || DEFAULT_OG,
-      uploadDate: date,
+      // Google needs a full date-time with a timezone here; completion_date is a
+      // bare date. publishedAt is when the page (and its video) went live, in UTC.
+      uploadDate: p.publishedAt,
     })),
   ]
 
