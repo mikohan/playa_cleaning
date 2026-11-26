@@ -65,7 +65,8 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
   const doneRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (sent) doneRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    if (sent)
+      doneRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
   }, [sent])
 
   const [, action] = useActionState<JobApplicationState, FormData>(
@@ -78,7 +79,8 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
         hasCar: (formData.get("car") as "yes" | "no") || "no",
         startDate: (formData.get("start") as string) || "",
         message: (formData.get("message") as string) || "",
-        pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
+        pageUrl:
+          typeof window !== "undefined" ? window.location.href : undefined,
       })
       if (res?.success) setSent(true)
       else setError(t.errorGeneric)
@@ -108,7 +110,9 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
   const segment = (active: boolean) =>
     cn(
       "flex-1 rounded-lg py-3 text-base font-bold transition outline-none focus-visible:ring-2 focus-visible:ring-primary-blue",
-      active ? "bg-primary-blue text-white shadow-sm" : "text-foreground hover:bg-background"
+      active
+        ? "bg-primary-blue text-white shadow-sm"
+        : "text-foreground hover:bg-background"
     )
 
   const LangSwitch = (
@@ -125,7 +129,9 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
           onClick={() => setLang(l)}
           className={cn(
             "rounded-full px-4 py-1.5 transition",
-            lang === l ? "bg-primary-blue text-white" : "text-muted-foreground hover:text-foreground"
+            lang === l
+              ? "bg-primary-blue text-white"
+              : "text-muted-foreground hover:text-foreground"
           )}
         >
           {l === "ru" ? "Русский" : "English"}
@@ -149,7 +155,9 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
             <h1 className="mt-5 text-4xl leading-[1.08] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               <NoBreakHyphens text={t.headline} />
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{t.sub}</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              {t.sub}
+            </p>
 
             <ul className="mt-7 flex flex-wrap gap-2.5">
               {t.facts.map((f) => (
@@ -170,22 +178,25 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
               >
                 {t.cta} <ArrowRight size={20} />
               </a>
-              <a
-                href={`tel:${PHONE_LINK}`}
-                className="inline-flex items-center gap-2 rounded-xl px-4 py-4 text-lg font-bold text-foreground transition hover:text-primary-blue"
-              >
-                <Phone size={20} className="text-primary-blue" />
-                {PHONE_DISPLAY}
-              </a>
-              <a
-                href={TELEGRAM_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl px-4 py-4 text-lg font-bold text-foreground transition hover:text-primary-blue"
-              >
-                <Send size={20} className="text-primary-blue" />
-                Telegram
-              </a>
+              {/* Phone and Telegram always stay together */}
+              <div className="flex shrink-0 items-center gap-1 whitespace-nowrap">
+                <a
+                  href={`tel:${PHONE_LINK}`}
+                  className="inline-flex items-center gap-2 rounded-xl px-4 py-4 text-lg font-bold text-foreground transition hover:text-primary-blue"
+                >
+                  <Phone size={20} className="text-primary-blue" />
+                  {PHONE_DISPLAY}
+                </a>
+                <a
+                  href={TELEGRAM_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl px-4 py-4 text-lg font-bold text-foreground transition hover:text-primary-blue"
+                >
+                  <Send size={20} className="text-primary-blue" />
+                  Telegram
+                </a>
+              </div>
             </div>
           </div>
 
@@ -200,9 +211,13 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
                 sizes="(max-width: 1024px) 90vw, 40vw"
               />
             </div>
-            <figcaption className="absolute -bottom-6 left-4 right-4 rounded-2xl bg-background p-5 shadow-xl ring-1 ring-border sm:left-8 sm:right-8">
-              <p className="text-base leading-relaxed text-foreground">“{t.quote}”</p>
-              <p className="mt-2 text-sm font-bold text-primary-blue">{t.quoteAuthor}</p>
+            <figcaption className="absolute right-4 -bottom-6 left-4 rounded-2xl bg-background p-5 shadow-xl ring-1 ring-border sm:right-8 sm:left-8">
+              <p className="text-base leading-relaxed text-foreground">
+                “{t.quote}”
+              </p>
+              <p className="mt-2 text-sm font-bold text-primary-blue">
+                {t.quoteAuthor}
+              </p>
             </figcaption>
           </figure>
         </div>
@@ -217,12 +232,19 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
           {t.benefits.map((b, i) => {
             const Icon = BENEFIT_ICONS[i] ?? CheckCircle2
             return (
-              <div key={b.title} className="rounded-2xl border border-border bg-card p-6">
+              <div
+                key={b.title}
+                className="rounded-2xl border border-border bg-card p-6"
+              >
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-blue/10 text-primary-blue">
                   <Icon size={24} />
                 </span>
-                <h3 className="mt-5 text-lg font-bold text-foreground">{b.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-muted-foreground">{b.text}</p>
+                <h3 className="mt-5 text-lg font-bold text-foreground">
+                  {b.title}
+                </h3>
+                <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+                  {b.text}
+                </p>
               </div>
             )
           })}
@@ -266,8 +288,14 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
           </h2>
           <ul className="mt-6 space-y-4">
             {t.requirements.map((r) => (
-              <li key={r} className="flex items-center gap-3 text-lg font-semibold text-foreground">
-                <CheckCircle2 size={24} className="shrink-0 text-primary-blue" />
+              <li
+                key={r}
+                className="flex items-center gap-3 text-lg font-semibold text-foreground"
+              >
+                <CheckCircle2
+                  size={24}
+                  className="shrink-0 text-primary-blue"
+                />
                 {r}
               </li>
             ))}
@@ -279,7 +307,10 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
           </h2>
           <ol className="mt-6 space-y-4">
             {t.steps.map((s, i) => (
-              <li key={s} className="flex items-center gap-4 text-lg text-foreground">
+              <li
+                key={s}
+                className="flex items-center gap-4 text-lg text-foreground"
+              >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-blue text-base font-bold text-white">
                   {i + 1}
                 </span>
@@ -291,17 +322,22 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
       </section>
 
       {/* ── Form ─────────────────────────────────────────────── */}
-      <section id="apply" className="scroll-mt-24 bg-linear-to-b from-background to-primary-blue/10 pb-24">
+      <section
+        id="apply"
+        className="scroll-mt-24 bg-linear-to-b from-background to-primary-blue/10 pb-24"
+      >
         <div className="container mx-auto max-w-2xl px-4 sm:px-6">
           {sent ? (
             <div
               ref={doneRef}
-              className="scroll-mt-28 animate-in space-y-5 rounded-3xl border border-primary-blue/20 bg-card p-8 text-center shadow-xl duration-500 fade-in zoom-in sm:p-12"
+              className="animate-in scroll-mt-28 space-y-5 rounded-3xl border border-primary-blue/20 bg-card p-8 text-center shadow-xl duration-500 fade-in zoom-in sm:p-12"
             >
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-blue text-white shadow-lg shadow-primary-blue/20">
                 <CheckCircle2 size={32} />
               </div>
-              <h2 className="text-2xl font-extrabold text-foreground">{t.successTitle}</h2>
+              <h2 className="text-2xl font-extrabold text-foreground">
+                {t.successTitle}
+              </h2>
               <p className="text-muted-foreground">{t.successBody}</p>
               <button
                 type="button"
@@ -317,27 +353,50 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
               className="space-y-5 rounded-3xl border border-border bg-card p-6 shadow-xl sm:p-10"
             >
               <div>
-                <h2 className="text-3xl font-extrabold tracking-tight text-foreground">{t.formTitle}</h2>
-                <p className="mt-2 text-base text-muted-foreground">{t.formSub}</p>
+                <h2 className="text-3xl font-extrabold tracking-tight text-foreground">
+                  {t.formTitle}
+                </h2>
+                <p className="mt-2 text-base text-muted-foreground">
+                  {t.formSub}
+                </p>
               </div>
 
               <label className="block">
                 <span className={labelClass}>{t.labels.fullName}</span>
-                <input required name="fullName" autoComplete="name" className={inputClass} />
+                <input
+                  required
+                  name="fullName"
+                  autoComplete="name"
+                  className={inputClass}
+                />
               </label>
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block">
                   <span className={labelClass}>{t.labels.phone}</span>
-                  <input required name="phone" type="tel" autoComplete="tel" className={inputClass} />
+                  <input
+                    required
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    className={inputClass}
+                  />
                 </label>
                 <label className="block">
                   <span className={labelClass}>{t.labels.experience}</span>
-                  <input name="experience" placeholder={t.placeholders.experience} className={inputClass} />
+                  <input
+                    name="experience"
+                    placeholder={t.placeholders.experience}
+                    className={inputClass}
+                  />
                 </label>
               </div>
               <label className="block">
                 <span className={labelClass}>{t.labels.areas}</span>
-                <input name="areas" placeholder={t.placeholders.areas} className={inputClass} />
+                <input
+                  name="areas"
+                  placeholder={t.placeholders.areas}
+                  className={inputClass}
+                />
               </label>
               <div>
                 <p className={labelClass}>{t.labels.car}</p>
@@ -362,14 +421,24 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
               </div>
               <label className="block">
                 <span className={labelClass}>{t.labels.start}</span>
-                <input name="start" placeholder={t.placeholders.start} className={inputClass} />
+                <input
+                  name="start"
+                  placeholder={t.placeholders.start}
+                  className={inputClass}
+                />
               </label>
               <label className="block">
                 <span className={labelClass}>
                   {t.labels.message}{" "}
-                  <span className="font-normal text-muted-foreground">({t.labels.optional})</span>
+                  <span className="font-normal text-muted-foreground">
+                    ({t.labels.optional})
+                  </span>
                 </span>
-                <textarea name="message" rows={3} className={cn(inputClass, "resize-none")} />
+                <textarea
+                  name="message"
+                  rows={3}
+                  className={cn(inputClass, "resize-none")}
+                />
               </label>
 
               {error && (
@@ -392,22 +461,24 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
 
               <p className="flex flex-wrap items-center justify-center gap-2 pt-1 text-sm text-muted-foreground">
                 {t.preferCall}
-                <a
-                  href={`tel:${PHONE_LINK}`}
-                  className="inline-flex items-center gap-1.5 font-bold text-foreground hover:text-primary-blue"
-                >
-                  <Phone size={16} className="text-primary-blue" />
-                  {PHONE_DISPLAY}
-                </a>
-                <a
-                  href={TELEGRAM_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-bold text-foreground hover:text-primary-blue"
-                >
-                  <Send size={16} className="text-primary-blue" />
-                  Telegram @{TELEGRAM}
-                </a>
+                <span className="flex shrink-0 items-center gap-4 whitespace-nowrap">
+                  <a
+                    href={`tel:${PHONE_LINK}`}
+                    className="inline-flex items-center gap-1.5 font-bold text-foreground hover:text-primary-blue"
+                  >
+                    <Phone size={16} className="text-primary-blue" />
+                    {PHONE_DISPLAY}
+                  </a>
+                  <a
+                    href={TELEGRAM_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-bold text-foreground hover:text-primary-blue"
+                  >
+                    <Send size={16} className="text-primary-blue" />
+                    Telegram @{TELEGRAM}
+                  </a>
+                </span>
               </p>
             </form>
           )}
