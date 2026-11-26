@@ -13,7 +13,7 @@ const ENABLE_EMAIL_SENDING = true
 // Unified Configuration Properties
 const resend = new Resend(process.env.RESEND_API_KEY)
 const FROM_EMAIL =
-  process.env.RESEND_FROM_EMAIL || "Playa Cleaning <info@angaracleaning.com>"
+  process.env.RESEND_FROM_EMAIL || "Playa Cleaning <order@playacleaning.com>"
 const MANAGER_EMAIL = process.env.COMPANY_EMAIL || "angaralabllc@gmail.com"
 
 export type FormState = {

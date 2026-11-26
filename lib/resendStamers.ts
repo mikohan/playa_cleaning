@@ -34,7 +34,7 @@ export const sendSteamEmail = async (
     (formData.get("itemsToClean") as string) || "Not specified"
 
   const managerEmail = process.env.COMPANY_EMAIL || "angaralabllc@gmail.com"
-  const fromEmail = "Playa Leads <info@angaracleaning.com>"
+  const fromEmail = process.env.RESEND_FROM_EMAIL || "Playa Leads <order@playacleaning.com>"
 
   const orderTime = new Date().toLocaleString("en-US", {
     timeZone: "America/Los_Angeles",

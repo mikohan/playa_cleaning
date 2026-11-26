@@ -18,7 +18,7 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 export const SITE_TAG = "playa" // marks Playa payments in the shared Stripe account
 
-const FROM = (process.env.RESEND_FROM_EMAIL || "Playa Cleaning <info@angaracleaning.com>").trim()
+const FROM = (process.env.RESEND_FROM_EMAIL || "Playa Cleaning <order@playacleaning.com>").trim()
 const MANAGER = (process.env.COMPANY_EMAIL || "angaralabllc@gmail.com").trim()
 const REPLY_TO = (process.env.NEXT_PUBLIC_COMPANY_EMAIL || "order@playacleaning.com").trim()
 const OWNER = (process.env.NEXT_PUBLIC_COMPANY_OWNER || "Alicia").trim()
