@@ -10,12 +10,22 @@ export type Lang = "ru" | "en"
 export const COPY = {
   ru: {
     eyebrow: "Вакансия · Playa Cleaning",
-    headline: "Ищем напарницу в клининг в Лос-Анджелесе",
+    // A/B/C tests (Vlad, 2026-11-25): each visitor gets one headline and one
+    // quote, picked on the server and kept in a cookie. The application
+    // email and analytics say which ones (A, B or C).
+    headlines: [
+      "Ищем напарницу в клининг в Лос-Анджелесе",
+      "Работа в клининге в Лос-Анджелесе: W-2 и оплата каждую неделю",
+      "Постоянная работа в клининге в Лос-Анджелесе",
+    ],
     sub: "Долгосрочная работа, постоянные клиенты и график на неделю вперёд.",
     cta: "Откликнуться",
     facts: ["Оформление W-2", "Оплата каждую неделю", "Обучение с первого дня"],
-    quote:
-      "Я сама читаю каждый отклик и перезваниваю. Расскажи немного о себе — и до связи.",
+    quotes: [
+      "Я сама убираю каждый день и знаю, как важно заранее знать график и вовремя получать деньги. Поэтому у нас всё так и устроено.",
+      "Ко мне постоянно возвращаются одни и те же клиенты. Мне нужна напарница, которой я смогу их доверить.",
+      "Я ищу напарницу надолго — человека, с которым приятно работать рядом каждый день.",
+    ],
     quoteAuthor: "Алиса, владелица Playa Cleaning",
     benefitsTitle: "Почему у нас хорошо работать",
     benefits: [
@@ -42,11 +52,12 @@ export const COPY = {
     stepsTitle: "Как это работает",
     steps: [
       "Заполни форму — это займёт минуту",
-      "Алиса перезвонит и расскажет детали",
+      "Алиса свяжется и расскажет детали",
       "Договоримся о собеседовании и старте",
     ],
     formTitle: "Оставь отклик",
-    formSub: "Алиса читает каждый отклик и перезванивает сама.",
+    formSub:
+      "Алиса читает каждый отклик. Если ты нам подходишь — она свяжется с тобой.",
     labels: {
       fullName: "Полное имя",
       phone: "Телефон",
@@ -67,8 +78,7 @@ export const COPY = {
     submit: "Отправить отклик",
     sending: "Отправляем...",
     successTitle: "Отклик отправлен!",
-    successBody:
-      "Алиса свяжется с тобой по телефону, который ты указала, в ближайшее время.",
+    successBody: "Спасибо! Если ты нам подходишь, Алиса свяжется с тобой.",
     sendAnother: "Отправить ещё один отклик",
     errorGeneric: "Не получилось отправить. Позвони или напиши нам:",
     carRequired: "Пожалуйста, укажи, есть ли у тебя машина.",
@@ -76,12 +86,19 @@ export const COPY = {
   },
   en: {
     eyebrow: "Hiring · Playa Cleaning",
-    headline: "We're hiring a house cleaner in Los Angeles",
+    headlines: [
+      "We're hiring a house cleaner in Los Angeles",
+      "Cleaning job in Los Angeles: W-2 and weekly pay",
+      "Steady house cleaning work in Los Angeles",
+    ],
     sub: "Long-term work with regular clients and your schedule set a week ahead.",
     cta: "Apply now",
     facts: ["W-2 employment", "Paid every week", "Training from day one"],
-    quote:
-      "I read every application myself and call you back. Tell me a bit about yourself — talk soon.",
+    quotes: [
+      "I clean homes myself every day, and I know how much it matters to know your schedule ahead and get paid on time. That's how we run things here.",
+      "The same clients keep coming back to me. I need a partner I can trust them with.",
+      "I'm looking for a long-term partner — someone who's great to work alongside every day.",
+    ],
     quoteAuthor: "Alicia, owner of Playa Cleaning",
     benefitsTitle: "Why work with us",
     benefits: [
@@ -104,15 +121,20 @@ export const COPY = {
     ],
     photosTitle: "What our work looks like",
     requirementsTitle: "What we're looking for",
-    requirements: ["House cleaning experience", "Your own car", "Full-time availability"],
+    requirements: [
+      "House cleaning experience",
+      "Your own car",
+      "Full-time availability",
+    ],
     stepsTitle: "How it works",
     steps: [
       "Fill out the form — it takes a minute",
-      "Alicia calls you back with the details",
+      "Alicia gets in touch with the details",
       "We set up an interview and a start date",
     ],
     formTitle: "Apply",
-    formSub: "Alicia reads every application and calls you back herself.",
+    formSub:
+      "Alicia reads every application. If you're a good fit, she'll get in touch.",
     labels: {
       fullName: "Full name",
       phone: "Phone number",
@@ -133,7 +155,7 @@ export const COPY = {
     submit: "Send application",
     sending: "Sending...",
     successTitle: "Application sent!",
-    successBody: "Alicia will call you back at the number you gave soon.",
+    successBody: "Thank you! If you're a good fit, Alicia will get in touch.",
     sendAnother: "Send another application",
     errorGeneric: "Couldn't send that. Call or text us:",
     carRequired: "Please tell us if you have a car.",

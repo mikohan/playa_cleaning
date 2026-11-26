@@ -1,7 +1,14 @@
 import { Metadata } from "next"
 import { Manrope } from "next/font/google"
+import { cookies } from "next/headers"
 import { JobsPageClient, type JobPhoto } from "@/components/jobs/JobsPageClient"
 import { getProjects, mediaUrl, projectUrl, splitMedia } from "@/lib/projects"
+import {
+  HEADLINE_COOKIE,
+  QUOTE_COOKIE,
+  asVariant,
+  randomVariant,
+} from "@/components/jobs/ab"
 
 // The site font (Plus Jakarta Sans) has no Russian letters, so Russian text fell
 // back to a system font. Manrope has Latin and Cyrillic with the same clean look.
@@ -10,8 +17,6 @@ const manrope = Manrope({ subsets: ["latin", "cyrillic"], display: "swap" })
 const PAGE_URL = "https://playacleaning.com/jobs"
 const DATE_POSTED = "2026-11-25"
 
-export const revalidate = 3600
-
 export const metadata: Metadata = {
   title: "Работа в клининге в Лос-Анджелесе · House Cleaner Job in Los Angeles",
   description:
@@ -19,7 +24,8 @@ export const metadata: Metadata = {
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Работа в клининге в Лос-Анджелесе · Playa Cleaning",
-    description: "Оформление W-2, оплата каждую неделю, график на неделю вперёд.",
+    description:
+      "Оформление W-2, оплата каждую неделю, график на неделю вперёд.",
     url: PAGE_URL,
     siteName: "Playa Cleaning",
     type: "website",
@@ -61,7 +67,10 @@ async function jobPhotos(): Promise<JobPhoto[]> {
     // Finished work only: the job's "after" photo, never a "before" shot
     const img = splitMedia(p.media_gallery).images.find((m) => {
       const alt = m.alternativeText || ""
-      return /after|clean|spotless|shin/i.test(alt) && !/before|dirty|grime|dust/i.test(alt)
+      return (
+        /after|clean|spotless|shin/i.test(alt) &&
+        !/before|dirty|grime|dust/i.test(alt)
+      )
     })
     if (!img) continue
     photos.push({
@@ -75,15 +84,37 @@ async function jobPhotos(): Promise<JobPhoto[]> {
   return photos
 }
 
-export default async function JobsPage() {
-  const photos = await jobPhotos()
+interface Props {
+  searchParams: Promise<{ h?: string; q?: string }>
+}
+
+export default async function JobsPage({ searchParams }: Props) {
+  // A/B/C tests: ?h= / ?q= force a variant (for checking); otherwise the visitor's
+  // cookie, otherwise a random pick that the page then saves in the cookie.
+  const [sp, jar, photos] = await Promise.all([
+    searchParams,
+    cookies(),
+    jobPhotos(),
+  ])
+  const headline =
+    asVariant(sp.h) ??
+    asVariant(jar.get(HEADLINE_COOKIE)?.value) ??
+    randomVariant()
+  const quote =
+    asVariant(sp.q) ??
+    asVariant(jar.get(QUOTE_COOKIE)?.value) ??
+    randomVariant()
   return (
     <div className={manrope.className}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPosting) }}
       />
-      <JobsPageClient photos={photos} />
+      <JobsPageClient
+        photos={photos}
+        headlineVariant={headline}
+        quoteVariant={quote}
+      />
     </div>
   )
 }

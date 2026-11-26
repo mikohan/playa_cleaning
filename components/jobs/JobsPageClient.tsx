@@ -26,6 +26,19 @@ import {
   type JobApplicationState,
 } from "@/lib/send-job-application"
 import { COPY, type Lang } from "./content"
+import {
+  COOKIE_MAX_AGE,
+  HEADLINE_COOKIE,
+  QUOTE_COOKIE,
+  variantIndex,
+  type Variant,
+} from "./ab"
+
+function track(event: string, data: Record<string, string>) {
+  const w = window as unknown as { dataLayer?: Record<string, unknown>[] }
+  w.dataLayer = w.dataLayer || []
+  w.dataLayer.push({ event, ...data })
+}
 
 const PHONE_DISPLAY = process.env.NEXT_PUBLIC_COMPANY_PHONE || "(424) 356-2343"
 const PHONE_LINK = process.env.NEXT_PUBLIC_COMPANY_PHONE_LINK || "+14243562343"
@@ -54,7 +67,15 @@ function NoBreakHyphens({ text }: { text: string }) {
   )
 }
 
-export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
+export const JobsPageClient = ({
+  photos,
+  headlineVariant,
+  quoteVariant,
+}: {
+  photos: JobPhoto[]
+  headlineVariant: Variant
+  quoteVariant: Variant
+}) => {
   const [lang, setLang] = useState<Lang>("ru")
   const t = COPY[lang]
 
@@ -62,6 +83,20 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState("")
   const [hasCar, setHasCar] = useState<"yes" | "no" | null>(null)
+  const ab = {
+    jobs_headline_variant: headlineVariant,
+    jobs_quote_variant: quoteVariant,
+  }
+
+  // Keep the same headline and quote for this visitor, and count the view
+  useEffect(() => {
+    document.cookie = `${HEADLINE_COOKIE}=${headlineVariant}; path=/jobs; max-age=${COOKIE_MAX_AGE}; samesite=lax`
+    document.cookie = `${QUOTE_COOKIE}=${quoteVariant}; path=/jobs; max-age=${COOKIE_MAX_AGE}; samesite=lax`
+    track("jobs_view", {
+      jobs_headline_variant: headlineVariant,
+      jobs_quote_variant: quoteVariant,
+    })
+  }, [headlineVariant, quoteVariant])
   const doneRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -81,9 +116,13 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
         message: (formData.get("message") as string) || "",
         pageUrl:
           typeof window !== "undefined" ? window.location.href : undefined,
+        headlineVariant,
+        quoteVariant,
       })
-      if (res?.success) setSent(true)
-      else setError(t.errorGeneric)
+      if (res?.success) {
+        setSent(true)
+        track("jobs_apply", ab)
+      } else setError(t.errorGeneric)
       return res
     },
     { success: false }
@@ -153,7 +192,9 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
               {t.eyebrow}
             </span>
             <h1 className="mt-5 text-4xl leading-[1.08] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              <NoBreakHyphens text={t.headline} />
+              <NoBreakHyphens
+                text={t.headlines[variantIndex(headlineVariant)]}
+              />
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
               {t.sub}
@@ -213,7 +254,7 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
             </div>
             <figcaption className="absolute right-4 -bottom-6 left-4 rounded-2xl bg-background p-5 shadow-xl ring-1 ring-border sm:right-8 sm:left-8">
               <p className="text-base leading-relaxed text-foreground">
-                “{t.quote}”
+                “{t.quotes[variantIndex(quoteVariant)]}”
               </p>
               <p className="mt-2 text-sm font-bold text-primary-blue">
                 {t.quoteAuthor}

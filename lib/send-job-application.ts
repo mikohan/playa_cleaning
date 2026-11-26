@@ -23,6 +23,10 @@ export type JobApplicationPayload = {
   startDate: string
   message?: string
   pageUrl?: string
+  /** Which A/B/C quote the applicant saw on /jobs */
+  quoteVariant?: string
+  /** Which A/B/C headline the applicant saw on /jobs */
+  headlineVariant?: string
 }
 
 /**
@@ -47,6 +51,8 @@ Has own car:          ${payload.hasCar === "yes" ? "Yes" : "No"}
 Can start:            ${payload.startDate || "Not given"}
 Message:              ${payload.message || "-"}
 --------------------------------------------------
+Headline shown:       ${payload.headlineVariant ? payload.headlineVariant.toUpperCase() : "Unknown"}
+Quote shown:          ${payload.quoteVariant ? payload.quoteVariant.toUpperCase() : "Unknown"}
 Source: ${payload.pageUrl || "Unknown"}
     `.trim()
 
