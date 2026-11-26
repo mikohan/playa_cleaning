@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   GraduationCap,
   Phone,
+  Send,
   ShieldCheck,
   Wallet,
 } from "lucide-react"
@@ -28,6 +29,8 @@ import { COPY, type Lang } from "./content"
 
 const PHONE_DISPLAY = process.env.NEXT_PUBLIC_COMPANY_PHONE || "(424) 356-2343"
 const PHONE_LINK = process.env.NEXT_PUBLIC_COMPANY_PHONE_LINK || "+14243562343"
+const TELEGRAM = "olesyavost" // Alicia's Telegram
+const TELEGRAM_LINK = `https://t.me/${TELEGRAM}`
 const BENEFIT_ICONS = [ShieldCheck, Wallet, CalendarDays, GraduationCap]
 
 export interface JobPhoto {
@@ -173,6 +176,15 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
               >
                 <Phone size={20} className="text-primary-blue" />
                 {PHONE_DISPLAY}
+              </a>
+              <a
+                href={TELEGRAM_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-4 text-lg font-bold text-foreground transition hover:text-primary-blue"
+              >
+                <Send size={20} className="text-primary-blue" />
+                Telegram
               </a>
             </div>
           </div>
@@ -365,7 +377,7 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
                   role="alert"
                   className="rounded-xl bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700 ring-1 ring-red-200 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900"
                 >
-                  {error} {PHONE_DISPLAY}
+                  {error} {PHONE_DISPLAY} · Telegram @{TELEGRAM}
                 </p>
               )}
 
@@ -386,6 +398,15 @@ export const JobsPageClient = ({ photos }: { photos: JobPhoto[] }) => {
                 >
                   <Phone size={16} className="text-primary-blue" />
                   {PHONE_DISPLAY}
+                </a>
+                <a
+                  href={TELEGRAM_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-bold text-foreground hover:text-primary-blue"
+                >
+                  <Send size={16} className="text-primary-blue" />
+                  Telegram @{TELEGRAM}
                 </a>
               </p>
             </form>

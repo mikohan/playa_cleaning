@@ -72,7 +72,7 @@ export const COPY = {
     sendAnother: "Отправить ещё один отклик",
     errorGeneric: "Не получилось отправить. Позвони или напиши нам:",
     carRequired: "Пожалуйста, укажи, есть ли у тебя машина.",
-    preferCall: "Удобнее позвонить?",
+    preferCall: "Удобнее позвонить или написать?",
   },
   en: {
     eyebrow: "Hiring · Playa Cleaning",
@@ -137,6 +137,6 @@ export const COPY = {
     sendAnother: "Send another application",
     errorGeneric: "Couldn't send that. Call or text us:",
     carRequired: "Please tell us if you have a car.",
-    preferCall: "Prefer to call?",
+    preferCall: "Prefer to call or message?",
   },
 } as const
