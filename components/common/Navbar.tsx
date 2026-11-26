@@ -95,7 +95,8 @@ export function Navbar({ services, locations }: NavbarProps) {
           </span>
         </Link>
 
-        <nav className="hidden items-center lg:flex">
+        {/* Full menu needs ~1080px; below xl (1280px) the menu button is used */}
+        <nav className="hidden items-center xl:flex">
           <NavigationMenu>
             <NavigationMenuList className="gap-2">
               {navItems.map((item) => (
@@ -179,7 +180,7 @@ export function Navbar({ services, locations }: NavbarProps) {
             </Link>
           </div>
 
-          <div className="lg:hidden">
+          <div className="xl:hidden">
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild>
                 <button className="p-2 outline-none">
