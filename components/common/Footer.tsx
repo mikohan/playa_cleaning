@@ -165,6 +165,12 @@ export const Footer = ({ services }: FooterProps) => {
                 Terms of Service
               </Link>
               <Link
+                href="/text-us"
+                className="transition-colors hover:text-blue-400"
+              >
+                Text Us
+              </Link>
+              <Link
                 href="/pricing"
                 className="transition-colors hover:text-blue-400"
               >
