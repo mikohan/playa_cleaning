@@ -3,7 +3,10 @@ import { headers } from "next/headers"
 import { stripe } from "@/lib/stripe"
 import {
   DEPOSIT_AMOUNT,
+  PAYMENT_LABELS,
+  TIME_WINDOW_LABELS,
   bookingSchema,
+  formatDateLabel,
   calculateQuote,
   newBookingId,
   paymentSplit,
@@ -16,6 +19,7 @@ import {
   sendManagerEmail,
 } from "@/lib/booking-server"
 import { sendMetaCapiEvent, resolveTestEventCode } from "@/lib/meta-capi"
+import { sendLeadToGhl } from "@/lib/ghl"
 
 const WEBSITE = (process.env.NEXT_PUBLIC_COMPANY_WEBSITE || "https://playacleaning.com").replace(/\/$/, "")
 
@@ -50,6 +54,35 @@ export async function POST(req: Request) {
   const { dueToday } = paymentSplit(quote.total, booking.payment)
   const paysNow = booking.payment !== "later" && dueToday > 0
 
+  // ── GHL lead (runs alongside the emails, never throws) ─────
+  const ghlPromise = sendLeadToGhl({
+    form: "Calculator booking",
+    name: booking.name,
+    phone: booking.phone,
+    email: booking.email,
+    address: booking.address,
+    service: quote.serviceLabel,
+    homeType: booking.quote.home,
+    bedrooms: booking.quote.beds,
+    bathrooms: booking.quote.baths,
+    preferredDate: `${booking.preferredDates.map(formatDateLabel).join(", ")} (${booking.timeWindows
+      .map((t) => TIME_WINDOW_LABELS[t])
+      .join(", ")})`,
+    paymentChoice: PAYMENT_LABELS[booking.payment],
+    price: quote.total, // server-calculated from the site price config
+    eventId: booking.tracking?.eventId || `lead_${bookingId}`,
+    fbc: booking.tracking?.fbc,
+    fbp: booking.tracking?.fbp,
+    pageUrl: booking.tracking?.pageUrl,
+    note: [
+      `Booking ${bookingId}: ${quote.serviceLabel} (${quote.roomsLabel}), $${quote.total}.`,
+      booking.quote.addons.length ? `Add-ons: ${booking.quote.addons.join(", ")}.` : "",
+      booking.notes ? `Customer notes: ${booking.notes}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  })
+
   // ── Manager email (always) ─────────────────────────────────
   const managerData = buildEmailData({
     bookingId,
@@ -82,9 +115,12 @@ export async function POST(req: Request) {
     },
   }).catch((e) => console.error("[booking] CAPI Lead failed", e))
 
+  const ghl = await ghlPromise
+
   // ── Pay later: done ────────────────────────────────────────
   if (!paysNow) {
-    if ("error" in mgr && mgr.error) {
+    // Failed only if neither the email nor GHL saved the request
+    if ("error" in mgr && mgr.error && !ghl.ok) {
       return NextResponse.json(
         { error: "We could not send your request. Please call or text us." },
         { status: 502 }

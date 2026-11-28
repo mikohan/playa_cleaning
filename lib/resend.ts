@@ -3,6 +3,8 @@
 import { Resend, CreateEmailOptions } from "resend"
 import { headers } from "next/headers"
 import { sendMetaCapiEvent, resolveTestEventCode } from "./meta-capi"
+import { sendLeadToGhl, type GhlLead } from "./ghl"
+import { PRICING_MATRICES } from "@/app/data/pricing"
 
 // ==========================================
 // TESTING & ENVIRONMENT CONFIGURATION
@@ -42,6 +44,8 @@ interface PipelinePayload {
   customData: {
     value: number
   }
+  /** Lead for GHL (Playa Cleaning sub-account). eventId is filled in here. */
+  ghl?: Omit<GhlLead, "eventId">
 }
 
 /**
@@ -54,6 +58,12 @@ async function executeLeadPipeline(
   const sharedEventId =
     payload.clientEventId ||
     `${payload.eventIdPrefix}_${Date.now()}_${Math.floor(Math.random() * 1000000)}`
+
+  // GHL runs alongside the email. It never throws; a GHL failure emails Vlad a
+  // 🔴 alert and the customer still sees success when the email went out.
+  const ghlPromise = payload.ghl
+    ? sendLeadToGhl({ ...payload.ghl, eventId: sharedEventId })
+    : Promise.resolve(null)
 
   try {
     // 1. Email dispatch
@@ -72,6 +82,11 @@ async function executeLeadPipeline(
           `🚨 Resend Error [${payload.eventIdPrefix}]:`,
           emailTransmission.error
         )
+        // The lead is still saved if GHL got it
+        const ghl = await ghlPromise
+        if (ghl?.ok) {
+          return { success: true, message: "Lead saved in GHL.", eventId: sharedEventId }
+        }
         return {
           success: false,
           message: emailTransmission.error.message,
@@ -119,6 +134,8 @@ async function executeLeadPipeline(
       JSON.stringify(capiResult)
     )
 
+    await ghlPromise
+
     return {
       success: true,
       message: "Lead processed successfully.",
@@ -129,6 +146,10 @@ async function executeLeadPipeline(
       `💥 Unhandled Core Pipeline Exception [${payload.eventIdPrefix}]:`,
       err
     )
+    const ghl = await ghlPromise
+    if (ghl?.ok) {
+      return { success: true, message: "Lead saved in GHL.", eventId: sharedEventId }
+    }
     const msg =
       err instanceof Error ? err.message : "Unexpected transmission crash."
     return {
@@ -168,6 +189,7 @@ export const sendEmail = async (
 
   const fbc = (formData.get("fbc") as string) || undefined
   const fbp = (formData.get("fbp") as string) || undefined
+  const formType = (formData.get("form_type") as string) || ""
 
   const orderTime = new Date().toLocaleString("en-US", {
     timeZone: "America/Los_Angeles",
@@ -195,6 +217,19 @@ SOURCE: Sent From: ${pageUrl} / Time: ${orderTime}
     testEventCode: metaTest,
     userData: { phone, fbc, fbp },
     customData: { value: 165 },
+    ghl: {
+      form: formType === "modal_quick_quote" ? "Hero popup" : "Quote form",
+      name: username,
+      phone,
+      postalCode: zip,
+      service: serviceName,
+      bedrooms,
+      bathrooms,
+      fbc,
+      fbp,
+      pageUrl: pageUrl === "Unknown Source" ? undefined : pageUrl,
+      note: `Home size: ${homeSize} sq ft. ZIP: ${zip}.`,
+    },
   })
 }
 
@@ -237,6 +272,17 @@ ITEMS:        ${itemsToClean}
     testEventCode: metaTest,
     userData: { phone, email, fbc, fbp },
     customData: { value: 150 },
+    ghl: {
+      form: "Carpet form",
+      name: username,
+      phone,
+      email,
+      service: "Carpet & upholstery cleaning",
+      fbc,
+      fbp,
+      pageUrl,
+      note: `Items to clean: ${itemsToClean}`,
+    },
   })
 }
 
@@ -272,5 +318,23 @@ Quoted Target: $${formData.price}
       fbp: formData.fbp,
     },
     customData: { value: formData.price },
+    ghl: {
+      form: "Hero calculator",
+      phone: formData.phone,
+      service: "Standard Cleaning",
+      bedrooms: formData.beds,
+      bathrooms: formData.baths,
+      // Price only from the site price config, never from the browser
+      price: standardPrice(formData.beds, formData.baths),
+      fbc: formData.fbc,
+      fbp: formData.fbp,
+      pageUrl: formData.pageUrl,
+    },
   })
+}
+
+function standardPrice(beds: string, baths: string): number | undefined {
+  const row = PRICING_MATRICES.STANDARD[beds as keyof typeof PRICING_MATRICES.STANDARD]
+  const price = row ? (row as Record<string, number>)[baths] : undefined
+  return typeof price === "number" && price > 0 ? price : undefined
 }

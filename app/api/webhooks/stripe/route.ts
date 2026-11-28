@@ -10,6 +10,8 @@ import {
   sendManagerEmail,
 } from "@/lib/booking-server"
 import { sendMetaCapiEvent, resolveTestEventCode } from "@/lib/meta-capi"
+import { markPaidInGhl } from "@/lib/ghl"
+import { calculateQuote } from "@/lib/booking"
 
 // Stripe needs the raw body to check the signature
 export const runtime = "nodejs"
@@ -100,6 +102,16 @@ export async function POST(req: Request) {
       fbp: parsed.booking.tracking?.fbp,
     },
   }).catch((e) => console.error("[stripe webhook] CAPI Purchase failed", e))
+
+  // GHL: tag "paid online" and put the total on the card (never throws)
+  await markPaidInGhl({
+    name: parsed.booking.name,
+    phone: parsed.booking.phone,
+    email: parsed.booking.email,
+    paid: paidAmount,
+    total: calculateQuote(parsed.booking.quote).total,
+    bookingId: parsed.bookingId,
+  })
 
   // Mark as done so retries skip it
   await stripe.checkout.sessions
