@@ -15,6 +15,7 @@ import { BED_OPTIONS, BATH_OPTIONS, META_TEST_COOKIE, type ServiceType } from "@
 import AliciaPortrait from "@/public/images/cleaning/hero-4.png"
 import { WaveDivider } from "../common/WaveDivider"
 import { cn } from "@/lib/utils"
+import { SmsConsent } from "../common/SmsConsent"
 import Cookies from "js-cookie"
 
 // ─────────────────────────────────────────────────────────────
@@ -324,6 +325,7 @@ export const QuoteForm = ({
             <span className="text-xs font-semibold text-muted-foreground uppercase">ZIP code</span>
             <input required name="zip" inputMode="numeric" autoComplete="postal-code" placeholder="90094" onInput={handleZipInput} className={inputClass} />
           </label>
+          <SmsConsent className="col-span-5" />
         </div>
       </fieldset>
 

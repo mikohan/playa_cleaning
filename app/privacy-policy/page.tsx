@@ -1,6 +1,6 @@
 import React from "react"
 import Link from "next/link"
-import { ShieldCheck, Lock, Eye, FileText, ArrowLeft } from "lucide-react"
+import { ShieldCheck, Lock, Eye, FileText, ArrowLeft, MessageSquareText } from "lucide-react"
 import { Metadata } from "next"
 import { BreadCrumbsUniversal } from "@/components/common/BreadCrumbsUniversal"
 
@@ -149,7 +149,7 @@ export default function PrivacyPolicy() {
                   safety of your personal information. We never sell or rent
                   your personal information. We share it only with the service
                   providers that help us run the business: payment processing,
-                  email delivery, and the analytics and advertising tools
+                  email and text message delivery, and the analytics and advertising tools
                   described in section 4.
                 </p>
               </div>
@@ -238,9 +238,45 @@ export default function PrivacyPolicy() {
             </div>
           </section>
 
+          <section id="sms" className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
+            <div className="flex items-start gap-4">
+              <div className="mt-1 rounded-lg bg-slate-100 p-2 text-slate-600">
+                <MessageSquareText className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="mb-4 text-xl font-bold text-slate-900">
+                  6. SMS / Text Messages
+                </h2>
+                <div className="space-y-4 leading-relaxed text-slate-600">
+                  <p>
+                    When you give us your mobile number and agree to receive
+                    texts, Playa Cleaning (Angara Lab LLC) may text you about
+                    your quote and your booking: quotes, booking confirmations,
+                    appointment reminders, and a review request after your
+                    cleaning. Message frequency varies. Message and data rates
+                    may apply.
+                  </p>
+                  <p>
+                    Reply STOP at any time to opt out, or HELP for help. You can
+                    also reach us at order@playacleaning.com. Agreeing to texts
+                    is optional and is not a condition of any purchase.
+                  </p>
+                  <p>
+                    <strong className="text-slate-900">
+                      Mobile numbers and text consent are never shared with or
+                      sold to third parties or affiliates for marketing.
+                    </strong>{" "}
+                    The only parties that handle your number are the providers
+                    that deliver our messages.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
             <h2 className="font-blauerMedium mb-4 text-xl font-bold text-slate-900">
-              6. Contact Us
+              7. Contact Us
             </h2>
             <p className="leading-relaxed text-slate-600">
               If you have questions regarding this privacy policy or our

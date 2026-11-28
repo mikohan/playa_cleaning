@@ -13,7 +13,7 @@ interface ProjectVideoPlayerProps {
 
 /**
  * Job video: the cover loads with the page, the video file loads only on the first tap.
- * Big play button in the middle (like the review videos on Angara Steamers); playback
+ * Big play button in the middle; playback
  * starts with sound; tapping the video pauses it; a small button toggles the sound.
  */
 export function ProjectVideoPlayer({ src, type, poster, label }: ProjectVideoPlayerProps) {

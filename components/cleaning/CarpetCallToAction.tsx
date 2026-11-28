@@ -6,6 +6,7 @@ import { toast, ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
 
 import { sendSteamEmail, FormState } from "@/lib/resend"
+import { SmsConsent } from "../common/SmsConsent"
 import Cookies from "js-cookie"
 import { META_TEST_COOKIE } from "@/lib/booking"
 import SteamCleaningImg from "@/public/images/cleaning/capret-2.png"
@@ -147,6 +148,7 @@ export const CarpetCallToAction = () => {
                       onInput={handlePhoneInput}
                       className={inputClass}
                     />
+                    <SmsConsent className="px-2 sm:col-span-2" />
                   </div>
 
                   <div className="relative">

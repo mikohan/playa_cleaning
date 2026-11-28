@@ -145,6 +145,29 @@ export default function TermsOfService() {
             </p>
           </section>
 
+          <section id="sms">
+            <h2 className="text-2xl font-bold text-primary-blue">
+              8. Text Messages (SMS)
+            </h2>
+            <p>
+              If you agree to receive texts, Playa Cleaning (Angara Lab LLC)
+              will text you about your quote and booking: quotes, booking
+              confirmations, appointment reminders and review requests.
+              Message frequency varies. Message and data rates may apply.
+            </p>
+            <p>
+              Reply STOP to opt out at any time, or HELP for help. Agreeing to
+              texts is optional and is not a condition of any purchase. Carriers
+              are not liable for delayed or undelivered messages. Mobile numbers
+              and text consent are never shared with or sold to third parties or
+              affiliates for marketing. See our{" "}
+              <a href="/privacy-policy#sms" className="text-primary-blue underline">
+                Privacy Policy
+              </a>
+              .
+            </p>
+          </section>
+
           <section className="mt-12 rounded-3xl border border-border bg-muted p-8">
             <h2 className="mb-4 text-xl font-bold">Contact Information</h2>
             <p>Questions about these terms? Reach out to us:</p>
@@ -159,7 +182,8 @@ export default function TermsOfService() {
                   "order@playacleaning.com"}
               </li>
               <li>
-                <strong>Location:</strong> Los Angeles, CA
+                <strong>Address:</strong> 13163 Fountain Park Dr, Unit B112,
+                Playa Vista, CA 90094
               </li>
             </ul>
           </section>

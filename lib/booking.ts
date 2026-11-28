@@ -195,6 +195,8 @@ export const bookingSchema = z.object({
   timeWindows: z.array(z.enum(TIME_WINDOWS)).min(1, "Pick a time of day").max(4),
   notes: z.string().trim().max(1000).optional().default(""),
   payment: z.enum(PAYMENT_OPTIONS),
+  /** Optional SMS opt-in checkbox (A2P 10DLC) */
+  smsConsent: z.boolean().optional().default(false),
   quote: quoteSchema,
   tracking: z
     .object({

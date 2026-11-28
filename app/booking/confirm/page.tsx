@@ -23,6 +23,7 @@ import {
   Wallet,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { SmsConsent } from "@/components/common/SmsConsent"
 import {
   DEPOSIT_AMOUNT,
   META_TEST_COOKIE,
@@ -210,6 +211,7 @@ function BookingContent() {
           email: fd.get("email"),
           address: fd.get("address"),
           notes: fd.get("notes") || "",
+          smsConsent: fd.get("smsConsent") === "yes",
           preferredDates,
           timeWindows: windows,
           payment,
@@ -296,6 +298,7 @@ function BookingContent() {
                 <label className="sr-only" htmlFor="phone">Phone</label>
                 <input id="phone" name="phone" defaultValue={draft.phone} type="tel" required autoComplete="tel" placeholder="Phone number" className={inputClass} />
               </Field>
+              <SmsConsent className="md:col-span-2" />
               <div className="md:col-span-2">
                 <Field icon={Mail}>
                   <label className="sr-only" htmlFor="email">Email</label>

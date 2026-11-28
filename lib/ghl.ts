@@ -34,6 +34,7 @@ const FIELD = {
   preferredDate: "xdbpx95fc4hH9Vd8k18f",
   paymentChoice: "j6t2Kz424pON3CTi2TGX",
   calculatorPrice: "0Gq77QzZOuPhL0VQqval",
+  smsConsent: "qua34EHr4dcjLbn1opbd", // "yes, <date time PT>" or "no, <date time PT>"
 } as const
 
 /** Cookie set by components/common/UtmCapture.tsx when a visitor lands with UTM tags or fbclid. */
@@ -42,6 +43,7 @@ export const ATTRIBUTION_COOKIE = "playa_attr"
 export type LeadFormName =
   | "Quote form"
   | "Hero popup"
+  | "Text us page"
   | "Calculator booking"
   | "Hero calculator"
   | "Carpet form"
@@ -59,6 +61,8 @@ export interface GhlLead {
   bathrooms?: string
   preferredDate?: string
   paymentChoice?: string
+  /** SMS opt-in checkbox on the form (undefined = form has no checkbox) */
+  smsConsent?: boolean
   /** Price from the site price config (server-calculated). Card value. */
   price?: number
   eventId?: string
@@ -188,6 +192,16 @@ async function pushLead(lead: GhlLead): Promise<GhlResult> {
     [FIELD.preferredDate, clean(lead.preferredDate)],
     [FIELD.paymentChoice, clean(lead.paymentChoice)],
     [FIELD.calculatorPrice, lead.price && lead.price > 0 ? lead.price : undefined],
+    [
+      FIELD.smsConsent,
+      lead.smsConsent === undefined
+        ? undefined
+        : `${lead.smsConsent ? "yes" : "no"}, ${new Date().toLocaleString("en-US", {
+            timeZone: "America/Los_Angeles",
+            dateStyle: "medium",
+            timeStyle: "short",
+          })} PT`,
+    ],
   ]
   const customFields = values
     .filter(([, v]) => v !== undefined && v !== "")

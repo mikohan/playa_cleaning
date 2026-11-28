@@ -190,6 +190,7 @@ export const sendEmail = async (
   const fbc = (formData.get("fbc") as string) || undefined
   const fbp = (formData.get("fbp") as string) || undefined
   const formType = (formData.get("form_type") as string) || ""
+  const smsConsent = formData.get("smsConsent") === "yes"
 
   const orderTime = new Date().toLocaleString("en-US", {
     timeZone: "America/Los_Angeles",
@@ -204,6 +205,7 @@ Service: ${serviceName}
 Bedrooms: ${bedrooms} / Bathrooms: ${bathrooms}
 Home size: ${homeSize}
 ZIP: ${zip}
+Texts OK (SMS consent): ${smsConsent ? "yes" : "no"}
 SOURCE: Sent From: ${pageUrl} / Time: ${orderTime}
   `.trim()
 
@@ -218,13 +220,19 @@ SOURCE: Sent From: ${pageUrl} / Time: ${orderTime}
     userData: { phone, fbc, fbp },
     customData: { value: 165 },
     ghl: {
-      form: formType === "modal_quick_quote" ? "Hero popup" : "Quote form",
+      form:
+        formType === "modal_quick_quote"
+          ? "Hero popup"
+          : formType === "text_us_page"
+            ? "Text us page"
+            : "Quote form",
       name: username,
       phone,
       postalCode: zip,
       service: serviceName,
       bedrooms,
       bathrooms,
+      smsConsent,
       fbc,
       fbp,
       pageUrl: pageUrl === "Unknown Source" ? undefined : pageUrl,
@@ -243,6 +251,7 @@ export const sendSteamEmail = async (
   const email = (formData.get("email") as string) || "No Email"
   const itemsToClean =
     (formData.get("itemsToClean") as string) || "Not specified"
+  const smsConsent = formData.get("smsConsent") === "yes"
 
   const fbc = (formData.get("fbc") as string) || undefined
   const fbp = (formData.get("fbp") as string) || undefined
@@ -260,6 +269,7 @@ CUSTOMER:     ${username}
 PHONE:        ${phone}
 EMAIL:        ${email}
 ITEMS:        ${itemsToClean}
+TEXTS OK:     ${smsConsent ? "yes" : "no"}
 --------------------------------------------------
   `.trim()
 
@@ -278,6 +288,7 @@ ITEMS:        ${itemsToClean}
       phone,
       email,
       service: "Carpet & upholstery cleaning",
+      smsConsent,
       fbc,
       fbp,
       pageUrl,

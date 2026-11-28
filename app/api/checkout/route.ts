@@ -69,6 +69,7 @@ export async function POST(req: Request) {
       .map((t) => TIME_WINDOW_LABELS[t])
       .join(", ")})`,
     paymentChoice: PAYMENT_LABELS[booking.payment],
+    smsConsent: booking.smsConsent,
     price: quote.total, // server-calculated from the site price config
     eventId: booking.tracking?.eventId || `lead_${bookingId}`,
     fbc: booking.tracking?.fbc,

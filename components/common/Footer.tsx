@@ -207,7 +207,7 @@ export const Footer = ({ services }: FooterProps) => {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary-blue" />
                   <div>
                     <p className="font-bold text-background">Headquarters:</p>
-                    <p>13163 Fountain Park Dr.</p>
+                    <p>13163 Fountain Park Dr, Unit B112</p>
                     <p>Playa Vista, CA 90094</p>
                   </div>
                 </div>
