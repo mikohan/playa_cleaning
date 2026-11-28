@@ -76,6 +76,27 @@ export async function getProjects(limit = 100): Promise<Project[]> {
   }
 }
 
+/**
+ * Every published job, read page by page (Strapi caps one page at 100).
+ * Throws when Strapi can't be reached, so callers never mistake an outage
+ * for "no jobs".
+ */
+export async function getAllProjects(): Promise<Project[]> {
+  const all: Project[] = []
+  for (let page = 1; ; page++) {
+    const res = await strapiRequest<
+      ProjectListResponse & { meta?: { pagination?: { pageCount?: number } } }
+    >("projects", {
+      ...CARD_PARAMS,
+      ...NEWEST_FIRST,
+      "pagination[page]": page,
+      "pagination[pageSize]": 100,
+    })
+    all.push(...(res.data || []))
+    if (page >= (res.meta?.pagination?.pageCount ?? 1)) return all
+  }
+}
+
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
   try {
     const res = await strapiRequest<ProjectListResponse>("projects", {

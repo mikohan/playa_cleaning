@@ -75,8 +75,8 @@ export default function ServiceGrid({ cityName, services }: ServiceGridProps) {
               )}
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-              From hospitality-grade residential care to compliance-driven
-              commercial sanitization.
+              Deep cleaning, regular cleaning and move-in cleaning for homes,
+              plus light office cleaning.
             </p>
           </motion.div>
         </div>

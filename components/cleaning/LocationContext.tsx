@@ -17,7 +17,7 @@ export default function LocationContext({
   imageAlt,
 }: LocationContextProps) {
   if (!contextText) return null
-  const seoHeading = `Residential & Commercial Cleaning Services in ${cityName}`
+  const seoHeading = `House cleaning in ${cityName}`
 
   return (
     <section className="py-16 md:py-24">
@@ -75,28 +75,38 @@ export default function LocationContext({
             <div className="flex items-center gap-2 text-primary-blue">
               <MapPin className="h-5 w-5" />
               <span className="text-sm font-bold tracking-widest uppercase">
-                {seoHeading ?? "Commercial & Residential Cleaning Services"}
+                {seoHeading}
               </span>
             </div>
 
             <h2 className="text-3xl leading-tight font-bold tracking-tight text-foreground md:text-4xl">
-              Professional Care for Your{" "}
-              <span className="text-primary-blue">{cityName}</span> Home
+              What I See in{" "}
+              <span className="text-primary-blue">{cityName}</span> Homes
             </h2>
 
             <div className="prose prose-slate dark:prose-invert max-w-none">
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                {contextText}
-              </p>
+              {/* A blank line in the CMS text starts a new paragraph */}
+              {contextText
+                .split(/\n\s*\n/)
+                .map((para) => para.trim())
+                .filter(Boolean)
+                .map((para, i) => (
+                  <p
+                    key={i}
+                    className="text-lg leading-relaxed text-muted-foreground"
+                  >
+                    {para}
+                  </p>
+                ))}
             </div>
 
             {/* Trust Amplifiers List */}
             <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
               {[
-                "Deep Upholstery Cleaning",
-                "Pet Stain & Odor Removal",
-                "Eco-Friendly Products",
-                "Same-Day Availability",
+                "Deep cleaning",
+                "Move-in cleaning",
+                "Pay after the cleaning",
+                "Insured, bonded, background-checked",
               ].map((item, i) => (
                 <div
                   key={i}
@@ -110,11 +120,11 @@ export default function LocationContext({
 
             <div className="mt-4 border-t border-border pt-6">
               <p className="text-sm text-muted-foreground italic">
-                Currently serving all residential blocks in the{" "}
+                I clean homes all over{" "}
                 <span className="font-semibold text-foreground">
                   {cityName}
                 </span>{" "}
-                area and surrounding neighborhoods.
+                and the neighborhoods around it.
               </p>
             </div>
           </motion.div>

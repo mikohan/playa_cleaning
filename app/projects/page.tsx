@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import Link from "next/link"
-import { getProjects } from "@/lib/projects"
+import { getAllProjects } from "@/lib/projects"
 import {
   PROJECTS_LIST_DESCRIPTION,
   PROJECTS_LIST_TITLE,
@@ -13,12 +13,12 @@ import { CallToAction } from "@/components/cleaning/CallToAction"
 import { CalculatorCTA } from "@/components/newCleaning/CalculatorCTA"
 
 export async function generateMetadata(): Promise<Metadata> {
-  const projects = await getProjects(100)
+  const projects = await getAllProjects()
   return projectsListMetadata(projects)
 }
 
 export default async function ProjectsPage() {
-  const projects = await getProjects(100)
+  const projects = await getAllProjects()
 
   // Cities that have at least one job, with counts, for the city links row
   const cities = Array.from(

@@ -6,6 +6,7 @@ import { getAllServices } from "@/lib/strapi"
 import { fromPrice } from "@/lib/service-pricing"
 import { LANDING_PAGES } from "@/app/data/service-pages"
 import { CITIES } from "@/app/data/city-pages"
+import { getJobCountsByCity } from "@/lib/get-locations"
 import { GUIDES } from "@/app/data/guides"
 import { GOOGLE_RATING } from "@/lib/google-rating"
 import { HOME_TYPES, FREQUENCY_DISCOUNTS } from "@/app/data/pricing"
@@ -17,6 +18,7 @@ const pct = (n: number) => `${Math.round(n * 100)}%`
 
 export async function GET() {
   const services = await getAllServices()
+  const liveCities = await getJobCountsByCity()
   const lines = [
     "# Playa Cleaning",
     "",
@@ -45,7 +47,7 @@ export async function GET() {
     ...Object.values(LANDING_PAGES).map((p) => `- [${p.name}](${SITE}/services/${p.slug})`),
     "",
     "## Cities",
-    ...Object.values(CITIES).filter((c) => c.localReady).flatMap((c) => [
+    ...Object.values(CITIES).filter((c) => c.localReady && liveCities.has(c.slug)).flatMap((c) => [
       `- [Move-in cleaning in ${c.name}](${SITE}/locations/${c.slug}/move-in-cleaning)`,
       `- [Deep cleaning in ${c.name}](${SITE}/locations/${c.slug}/deep-cleaning)`,
     ]),

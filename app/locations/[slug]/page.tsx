@@ -1,4 +1,4 @@
-import { notFound, permanentRedirect } from "next/navigation"
+import { notFound } from "next/navigation"
 import { strapiRequest } from "@/lib/strapi"
 import LocationNeighbors from "@/components/cleaning/LocationNighbors"
 import {
@@ -24,6 +24,7 @@ import { RecentJobs } from "@/components/projects/RecentJobs"
 import { businessRef, GOOGLE_RATING } from "@/lib/business-schema"
 import { CITIES } from "@/app/data/city-pages"
 import { RelatedLinks } from "@/components/service-blocks/RelatedLinks"
+import { getJobCountsByCity, getLiveLocations } from "@/lib/get-locations"
 
 const STRAPI_URL = process.env.STRAPI_URL || "https://cms.playacleaning.com"
 
@@ -100,27 +101,33 @@ const LOCATION_POPULATE_PARAMS = {
 // Data Fetching
 // ─────────────────────────────────────────────────────────────
 
+// Only cities with at least one published job get a page (lib/get-locations)
 export async function generateStaticParams() {
   try {
-    const response = await strapiRequest<LocationDataResponse>("locations", {
-      "fields[0]": "slug",
-    })
-    return response.data.map((loc) => ({ slug: loc.slug }))
-  } catch (error) {
+    const live = await getLiveLocations()
+    return live.map((loc) => ({ slug: loc.slug }))
+  } catch {
     return []
   }
 }
 
+/**
+ * The city, or null when the CMS has no such city or the city has no
+ * published job yet (both answer 404). Strapi errors are not caught: the
+ * page then keeps its last good version instead of turning into a 404.
+ */
 async function getLocationData(slug: string): Promise<LocationRecord | null> {
-  try {
-    const response = await strapiRequest<LocationDataResponse>("locations", {
+  const [response, counts] = await Promise.all([
+    strapiRequest<LocationDataResponse>("locations", {
       "filters[slug][$eq]": slug,
+      "filters[active][$eq]": "true",
       ...LOCATION_POPULATE_PARAMS,
-    })
-    return response.data?.[0] || null
-  } catch (error) {
-    return null
-  }
+    }),
+    getJobCountsByCity(),
+  ])
+  const location = response.data?.[0]
+  if (!location || !(counts.get(slug) || 0)) return null
+  return location
 }
 
 async function getServicesData(): Promise<ServiceData[]> {
@@ -153,7 +160,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const location = await getLocationData(slug)
 
-  if (!location) return { title: "Location Not Found" }
+  if (!location) return {}
 
   // Title and description say what people search for: the service + the city
   const pageTitle = `House & Deep Cleaning in ${location.city_name}`
@@ -168,7 +175,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: pageTitle,
     description,
     alternates: { canonical: url },
-    keywords: `cleaning service ${location.city_name}, house cleaning ${location.city_name}, maid service ${location.city_name}, upholstery cleaning ${location.city_name}, professional cleaners ${location.city_name}, local maids ${location.city_name}`,
+    keywords: `house cleaning ${location.city_name}, deep cleaning ${location.city_name}, move-in cleaning ${location.city_name}, cleaning service ${location.city_name}`,
     other: {
       "geo.region": "US-CA",
       "geo.placename": location.city_name,
@@ -298,19 +305,20 @@ export default async function LocationPage({
   const { slug } = await params
 
   // Fetch location and services in parallel
-  const [location, services, recentJobs] = await Promise.all([
+  const [location, services, recentJobs, liveCities] = await Promise.all([
     getLocationData(slug),
     getServicesData(),
     getProjectsByLocation(slug, 4),
+    getJobCountsByCity(),
   ])
 
-  if (!location) permanentRedirect("/locations")
+  if (!location) notFound()
 
   // Logic: Deduplicate neighbors from columns
   const neighbors = Array.from(
     new Map(
       [...(location.left_col || []), ...(location.right_col || [])]
-        .filter((n) => n.slug !== location.slug)
+        .filter((n) => n.slug !== location.slug && liveCities.has(n.slug))
         .map((n) => [
           n.slug,
           {

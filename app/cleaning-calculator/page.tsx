@@ -135,10 +135,9 @@ export default function CalculatorPage() {
               Professional Standards
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground [word-spacing:0.02rem]">
-              Whether you need <strong>deep cleaning services near me</strong>{" "}
-              or a meticulous <strong>house cleaning</strong> quote, our system
-              accounts for the square footage and specific needs of your LA home
-              to ensure complete accuracy.
+              Pick <strong>deep cleaning</strong> or regular{" "}
+              <strong>house cleaning</strong>, then your home type, bedrooms and
+              bathrooms. The price you see is the price you pay.
             </p>
           </div>
 
@@ -150,9 +149,9 @@ export default function CalculatorPage() {
               Specialized Services
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground [word-spacing:0.02rem]">
-              Get instant rates for premium <strong>upholstery cleaning</strong>{" "}
-              and heavy-duty <strong>furniture cleaning</strong>. Perfect for
-              removing tough spots and fully refreshing your home layout.
+              Houses take more work than apartments, so the calculator prices
+              them a little higher. Weekly and every-other-week plans cost less
+              per visit.
             </p>
           </div>
 
@@ -164,10 +163,9 @@ export default function CalculatorPage() {
               Detailed Transitions
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground [word-spacing:0.02rem]">
-              Scheduling an intensive <strong>empty home detail clean</strong>?
-              Our calculator is optimized for complete{" "}
-              <strong>turnover maintenance</strong> requirements, delivering an
-              elite, top-to-bottom hygienic clean before or after moving gear.
+              Moving? Pick <strong>move-in cleaning</strong> for an empty home.
+              We clean inside the cabinets, the fridge and the oven before your
+              furniture arrives.
             </p>
           </div>
         </section>

@@ -17,7 +17,7 @@ import { RelatedLinks } from "@/components/service-blocks/RelatedLinks"
 export const metadata: Metadata = {
   title: "Professional Cleaning Services in Los Angeles",
   description:
-    "Expert residential, commercial, and technical upholstery cleaning services across Los Angeles. Specializing in routine maid services, deep cleans, and eco-friendly practices. Book your 5-star professional clean today.",
+    "Deep cleaning, regular cleaning, move-in and move-out cleaning, kitchen detailing and light office cleaning in Playa Vista and the LA Westside. See prices in the calculator.",
   alternates: {
     canonical: "https://playacleaning.com/services",
   },
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Top-Rated Cleaning Services in LA | Playa Cleaning",
+    title: "Cleaning Services in LA | Playa Cleaning",
     description:
-      "From Santa Monica and Venice to DTLA, we provide meticulous, top-tier professional cleaning services for homes, living areas, and offices.",
+      "Deep cleaning, regular cleaning and move-in cleaning for homes in Playa Vista and the LA Westside.",
     url: "https://playacleaning.com/services",
     siteName: "Playa Cleaning",
     images: [
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Professional Cleaning Services in Los Angeles",
     description:
-      "Expert cleaning services tailored for every environment. 5-star home, commercial, and upholstery cleaning guaranteed.",
+      "Deep cleaning, regular cleaning and move-in cleaning for homes in Playa Vista and the LA Westside.",
     images: ["https://cms.playacleaning.com/uploads/hero_4_8f4caab2a5.webp"],
   },
 }
@@ -103,7 +103,7 @@ export default async function ServicesListPage() {
               name: s.name,
               description:
                 s.meta_description ||
-                `Premium professional ${s.name} solutions across Los Angeles.`,
+                `${s.name} in Playa Vista and the LA Westside.`,
               url: `https://playacleaning.com/services/${s.slug}`,
               provider: {
                 "@id": BUSINESS_ID,

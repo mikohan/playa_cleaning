@@ -56,8 +56,8 @@ export default function LocationFAQ({
                 <span className="text-primary-blue">What You Need to Know</span>
               </h2>
               <p className="mt-4 text-muted-foreground">
-                Everything you need to know about our residential and commercial
-                cleaning standards in the {cityName} area.
+                Answers to common questions about house cleaning in{" "}
+                {cityName}.
               </p>
             </motion.div>
           </div>

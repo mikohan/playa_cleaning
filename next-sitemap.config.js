@@ -1,9 +1,16 @@
 /** @type {import('next-sitemap').IConfig} */
+const siteUrl =
+  process.env.NEXT_PUBLIC_COMPANY_WEBSITE ?? "https://playacleaning.com"
+
 const config = {
-  siteUrl:
-    process.env.NEXT_PUBLIC_COMPANY_WEBSITE ?? "https://playacleaning.com", // Replace with your actual domain
+  siteUrl,
   generateRobotsTxt: true,
-  // Optional: Add other settings here
+  // City and job pages change every day, so they live in /sitemap-places.xml,
+  // which is built from the CMS on request (app/sitemap-places.xml/route.ts).
+  // This build-time sitemap lists it and covers the other pages.
+  robotsTxtOptions: {
+    additionalSitemaps: [`${siteUrl.replace(/\/$/, "")}/sitemap-places.xml`],
+  },
   exclude: [
     "/admin/*",
     "/secret-page",
@@ -16,6 +23,12 @@ const config = {
     "/manifest.json",
     "/apple-icon.png",
     "/icon*",
+    // in /sitemap-places.xml
+    "/locations",
+    "/locations/*",
+    "/projects",
+    "/projects/*",
+    "/sitemap-places.xml",
   ],
 }
 

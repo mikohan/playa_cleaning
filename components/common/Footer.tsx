@@ -218,8 +218,8 @@ export const Footer = ({ services }: FooterProps) => {
                   </div>
                 </div>
                 <p className="mt-2 max-w-50 leading-relaxed italic">
-                  Managed by {ownerName} & team. Premium residential resets and
-                  scheduled upkeep.
+                  Run by {ownerName}. Deep cleaning and regular cleaning on the
+                  LA Westside.
                 </p>
               </div>
             </nav>
@@ -229,10 +229,8 @@ export const Footer = ({ services }: FooterProps) => {
         {/* Legal Identity Cross-Reference Disclosures for Google Ad Verification */}
         <div className="mt-12 border-t border-background/10 pt-6 text-center text-xs leading-relaxed text-background/50 md:text-left">
           <p>
-            Playa Cleaning is a registered consumer brand proudly owned,
-            operated, and legally fulfilled by Angara Lab LLC. All commercial
-            billing transactions, advertising campaigns, and local scheduling
-            structures are corporate properties of Angara Lab LLC.
+            Playa Cleaning is a DBA of Angara Lab LLC. Angara Lab LLC handles
+            billing, advertising and scheduling for Playa Cleaning.
           </p>
         </div>
 

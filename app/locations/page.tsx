@@ -1,4 +1,4 @@
-import { LocationDataResponse, LocationRecord } from "@/app/types/locationTypes"
+import { LocationRecord } from "@/app/types/locationTypes"
 import { Metadata } from "next"
 import { BreadCrumbsUniversal } from "@/components/common/BreadCrumbsUniversal"
 import { HeroVideo } from "@/components/cleaning/HeroVideo"
@@ -8,40 +8,22 @@ import { ServiceTicker } from "@/components/common/ServiceTicker"
 import { getAllServices } from "@/lib/strapi"
 import { CallToAction } from "@/components/cleaning/CallToAction"
 import { businessRef } from "@/lib/business-schema"
+import { getLiveLocations } from "@/lib/get-locations"
 
-const STRAPI_URL =
-  process.env.NEXT_PUBLIC_STRAPI_URL || "https://cms.playacleaning.com"
 
 // ─────────────────────────────────────────────────────────────
 // Data Fetching
 // ─────────────────────────────────────────────────────────────
 
+// Only cities with at least one published job (lib/get-locations)
 async function getAllLocations(): Promise<LocationRecord[]> {
-  const API_TOKEN = process.env.STRAPI_API_TOKEN
-
-  const query = new URLSearchParams({
-    "filters[active][$eq]": "true",
+  return getLiveLocations({
     "fields[0]": "city_name",
     "fields[1]": "slug",
     "fields[2]": "local_hook",
     "fields[3]": "zip_codes",
     "fields[4]": "documentId",
   })
-
-  const res = await fetch(`${STRAPI_URL}/api/locations?${query.toString()}`, {
-    headers: {
-      Authorization: `Bearer ${API_TOKEN}`,
-    },
-    next: { revalidate: 3600 },
-  })
-
-  if (!res.ok) {
-    console.error("Failed to fetch locations")
-    return []
-  }
-
-  const json: LocationDataResponse = await res.json()
-  return json.data || []
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -49,12 +31,12 @@ async function getAllLocations(): Promise<LocationRecord[]> {
 // ─────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: "Service Areas | Professional Cleaning Across Los Angeles",
+  title: "Service Areas | House Cleaning on the LA Westside",
   description:
-    "Playa Cleaning provides premium residential, commercial, and technical upholstery cleaning across Los Angeles. Serving Santa Monica, Venice, Culver City, Marina del Rey, and surrounding neighborhoods.",
+    "Playa Cleaning does deep cleaning, regular cleaning and move-in cleaning in Playa Vista and about 15 miles around it. See the cities and the real jobs we cleaned there.",
   alternates: { canonical: "https://playacleaning.com/locations" },
   keywords:
-    "cleaning services los angeles, maid service santa monica, house cleaning venice ca, upholstery cleaning culver city, commercial office cleaning la, playa cleaning service areas, professional cleaners lakers area",
+    "house cleaning los angeles, deep cleaning westside, move-in cleaning los angeles, playa cleaning service areas",
   other: {
     "geo.region": "US-CA",
     "geo.placename": "Los Angeles",
@@ -64,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Our Los Angeles Service Areas | Playa Cleaning",
     description:
-      "Professional cleaning services in your neighborhood. Serving the greater Los Angeles area with 5-star house, maid, and premium upholstery care.",
+      "Deep cleaning, regular cleaning and move-in cleaning in Playa Vista and about 15 miles around it.",
     url: "https://playacleaning.com/locations",
     siteName: "Playa Cleaning",
     images: [
@@ -72,7 +54,7 @@ export const metadata: Metadata = {
         url: "https://cms.playacleaning.com/uploads/hero_4_8f4caab2a5.webp",
         width: 1200,
         height: 630,
-        alt: "Playa Cleaning Premium Los Angeles Service Areas",
+        alt: "Playa Cleaning service areas in Los Angeles",
       },
     ],
     locale: "en_US",
@@ -82,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Our Los Angeles Service Areas | Playa Cleaning",
     description:
-      "Looking for premium cleaning services near you in Los Angeles? Explore our standard service maps including Santa Monica, Venice, and Culver City.",
+      "Deep cleaning, regular cleaning and move-in cleaning in Playa Vista and about 15 miles around it.",
     images: ["https://cms.playacleaning.com/uploads/hero_4_8f4caab2a5.webp"],
   },
 }
@@ -100,9 +82,9 @@ function LocationsSchema({ locations }: { locations: LocationRecord[] }) {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           "@id": "https://playacleaning.com/locations/#catalog",
-          name: "Playa Cleaning Service Directory",
+          name: "Playa Cleaning service areas",
           description:
-            "Comprehensive list of coverage areas and service sectors optimized across Los Angeles.",
+            "Cities where Playa Cleaning has cleaned homes, with photos of real jobs.",
           itemListElement: locations.map((loc, index) => ({
             "@type": "ListItem",
             position: index + 1,
@@ -110,10 +92,10 @@ function LocationsSchema({ locations }: { locations: LocationRecord[] }) {
               "@type": "WebPage",
               "@id": `https://playacleaning.com/locations/${loc.slug}`,
               url: `https://playacleaning.com/locations/${loc.slug}`,
-              name: `Professional Cleaning Services in ${loc.city_name}`,
+              name: `House cleaning in ${loc.city_name}`,
               description:
                 loc.local_hook ||
-                `Top-rated home, maid, and professional upholstery deep cleaning in ${loc.city_name}, CA.`,
+                `House cleaning, deep cleaning and move-in cleaning in ${loc.city_name}, CA.`,
             },
           })),
         },
@@ -146,8 +128,8 @@ export default async function LocationsListingPage() {
         {/* 1. HERO */}
         <section className="mx-auto max-w-7xl">
           <HeroVideo
-            title="Professional Cleaning Across Los Angeles"
-            subtitle="From the tech lofts of Silicon Beach to the historic estates of Santa Monica, Playa Cleaning provides premium residential, commercial, and technical upholstery care right in your neighborhood."
+            title="House Cleaning Across the LA Westside"
+            subtitle="We clean homes in Playa Vista and about 15 miles around it. Pick your city to see real jobs we cleaned there."
             highlightIndex={1}
           />
         </section>

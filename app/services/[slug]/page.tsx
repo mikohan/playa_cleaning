@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     service.meta_title || `${service.name} | Playa Cleaning Los Angeles`
   const description =
     service.meta_description ||
-    `Professional ${service.name} in Los Angeles. 5-star rated, eco-friendly, and meticulous care for your space.`
+    `${service.name} in Playa Vista and the LA Westside by Playa Cleaning. See the price in the calculator and pay after the cleaning.`
 
   return {
     title,
@@ -181,7 +181,7 @@ export default async function ServicePage({ params }: Props) {
           name: service.name,
           description:
             service.meta_description ||
-            `Premium professional ${service.name} configuration in Los Angeles.`,
+            `${service.name} in Playa Vista and the LA Westside.`,
           itemListElement: [
             {
               "@type": "Offer",

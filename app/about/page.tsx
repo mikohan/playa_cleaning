@@ -16,14 +16,14 @@ import { Metadata } from "next"
 export const metadata: Metadata = {
   title: "About Us | Meet Alicia, Our Founder",
   description:
-    "Learn about Playa Cleaning, the professional house and office cleaning company serving Los Angeles. Meet Alicia, our founder, and our commitment to meticulous, reliable care.",
+    "Playa Cleaning is a house cleaning company in Playa Vista, open since 2023. Meet Alicia, the owner, who does deep cleaning, regular cleaning and move-in cleaning on the LA Westside.",
   alternates: {
     canonical: "https://playacleaning.com/about",
   },
   openGraph: {
     title: "About Playa Cleaning | Meet Alicia, Our Founder",
     description:
-      "Professional house and office cleaning in Los Angeles, led by founder Alicia and a meticulous, reliable team.",
+      "House cleaning in Playa Vista and the LA Westside, run by Alicia since 2023.",
     url: "https://playacleaning.com/about",
     siteName: "Playa Cleaning",
     type: "website",
@@ -69,7 +69,7 @@ export default async function AboutPage() {
             <div className="flex-1 space-y-8 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-primary-blue/20 bg-primary-blue/5 px-4 py-2 text-sm font-bold text-primary-blue">
                 <Sparkles size={16} />
-                <span>The Westside’s Elite Choice</span>
+                <span>Playa Vista, since 2023</span>
               </div>
 
               <h1 className="text-5xl font-bold tracking-tight md:text-7xl">

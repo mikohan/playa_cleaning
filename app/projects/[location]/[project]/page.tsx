@@ -5,8 +5,8 @@ import {
   cardImageUrl,
   coverImage,
   formatJobDate,
+  getAllProjects,
   getProjectBySlug,
-  getProjects,
   getRelatedProjects,
   projectPath,
   serviceShortName,
@@ -31,7 +31,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const projects = await getProjects(500)
+  const projects = await getAllProjects().catch(() => [])
   return projects.map((p) => ({
     location: p.location?.slug || "los-angeles",
     project: p.slug,

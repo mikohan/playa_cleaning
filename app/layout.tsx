@@ -16,7 +16,7 @@ import { Footer } from "@/components/common/Footer"
 // Import your helper and types
 import { strapiRequest } from "@/lib/strapi"
 import { ServiceData, StrapiResponse } from "@/app/types/serviceTypes"
-import { LocationRecord } from "@/app/types/locationTypes"
+import { getLiveLocations } from "@/lib/get-locations"
 import { ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
 
@@ -69,15 +69,8 @@ async function getGlobalData() {
       }
     )
 
-    // 2. Fetch Locations
-    const locationsRes = await strapiRequest<StrapiResponse<LocationRecord>>(
-      "locations",
-      {
-        "fields[0]": "city_name",
-        "fields[1]": "slug",
-        "pagination[pageSize]": 100, // Fetch all cities for the sitemap
-      }
-    )
+    // 2. Cities with at least one published job (lib/get-locations)
+    const locations = await getLiveLocations()
 
     // Flattening logic
     const services =
@@ -85,12 +78,6 @@ async function getGlobalData() {
         ...item,
         ...(item.attributes ? item.attributes : {}),
       })) as ServiceData[]) || []
-
-    const locations =
-      (locationsRes?.data?.map((item) => ({
-        ...item,
-        ...(item.attributes ? item.attributes : {}),
-      })) as LocationRecord[]) || []
 
     return { services, locations }
   } catch (error) {

@@ -21,6 +21,7 @@ import { fromPrice } from "@/lib/service-pricing"
 import { DEPOSIT_AMOUNT } from "@/lib/booking"
 import { HOME_TYPES } from "@/app/data/pricing"
 import { LocationDataResponse } from "@/app/types/locationTypes"
+import { getJobCountsByCity } from "@/lib/get-locations"
 import {
   CITIES,
   CITY_SERVICES,
@@ -42,21 +43,36 @@ const SERVICE_INFO: Record<
   "move-in-cleaning": { label: "Move-In Cleaning", type: "move", cta: "move", servicePage: "/services/move-in-cleaning" },
 }
 
-export const dynamicParams = false
+// A city's service pages exist only while the city has a published job
+// (lib/get-locations). Pages for other cities are built on first visit, so a
+// city comes back by itself when its first job is published.
+export const dynamicParams = true
 
-export function generateStaticParams() {
-  return cityServiceParams()
+export async function generateStaticParams() {
+  try {
+    const counts = await getJobCountsByCity()
+    return cityServiceParams().filter((p) => counts.has(p.slug))
+  } catch {
+    return []
+  }
 }
 
-function resolve(slug: string, service: string) {
+async function resolve(slug: string, service: string) {
   const city = CITIES[slug]
   if (!city || !(CITY_SERVICES as readonly string[]).includes(service)) return null
-  return { city, svc: SERVICE_INFO[service as CityService], service: service as CityService }
+  const counts = await getJobCountsByCity()
+  if (!counts.has(slug)) return null
+  return {
+    city,
+    svc: SERVICE_INFO[service as CityService],
+    service: service as CityService,
+    liveCities: counts,
+  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, service } = await params
-  const r = resolve(slug, service)
+  const r = await resolve(slug, service)
   if (!r) return {}
   const { city, svc } = r
   const url = `${SITE}/locations/${slug}/${service}`
@@ -108,9 +124,9 @@ async function getCoordinates(slug: string) {
 
 export default async function CityServicePage({ params }: Props) {
   const { slug, service } = await params
-  const r = resolve(slug, service)
+  const r = await resolve(slug, service)
   if (!r) notFound()
-  const { city, svc } = r
+  const { city, svc, liveCities } = r
   const url = `${SITE}/locations/${slug}/${service}`
   const isMoveIn = service === "move-in-cleaning"
   const from = fromPrice(svc.type)
@@ -149,7 +165,7 @@ export default async function CityServicePage({ params }: Props) {
     { href: svc.servicePage, label: svc.label },
     ...(isMoveIn ? [{ href: "/services/move-out-cleaning", label: "Move-out cleaning" }] : []),
     ...city.nearby
-      .filter((n) => CITIES[n])
+      .filter((n) => CITIES[n] && liveCities.has(n))
       .map((n) => ({ href: `/locations/${n}/${service}`, label: `${svc.label} in ${CITIES[n].name}` })),
   ]
 

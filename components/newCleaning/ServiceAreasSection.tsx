@@ -1,20 +1,15 @@
 import Link from "next/link"
 import { MapPin, Navigation } from "lucide-react"
-import { strapiRequest } from "@/lib/strapi"
-import { LocationDataResponse, LocationRecord } from "@/app/types/locationTypes"
+import { getLiveLocations } from "@/lib/get-locations"
+import { LocationRecord } from "@/app/types/locationTypes"
 
 // ─────────────────────────────────────────────────────────────
 // DATA FETCHING LAYER (DECOUPLED FUNCTION)
 // ─────────────────────────────────────────────────────────────
 async function getLiveServiceAreas(): Promise<LocationRecord[]> {
   try {
-    const response = await strapiRequest<LocationDataResponse>("locations", {
-      "filters[active][$eq]": "true",
-      "fields[0]": "city_name",
-      "fields[1]": "slug",
-      "pagination[pageSize]": 100,
-    })
-    return response?.data || []
+    // Only cities with at least one published job (lib/get-locations)
+    return await getLiveLocations()
   } catch (error) {
     console.error("❌ Error fetching service areas for SEO links:", error)
     return []
