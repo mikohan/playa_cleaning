@@ -8,24 +8,19 @@ import BankrollBombshell from "@/public/images/cleaning/avatars/bankroll-bombshe
 import ShushanArakelyan from "@/public/images/cleaning/avatars/shushan.png"
 import RubaAlBaroudi from "@/public/images/cleaning/avatars/ruba-al-baroudi.png"
 import JustinRamirez from "@/public/images/cleaning/avatars/justin-ramirez.png"
-import Dias from "@/public/images/cleaning/avatars/dias-sasembai.png"
 import ChrisPizzi from "@/public/images/cleaning/avatars/chris-pizzi.png"
 import BlankaDominguez from "@/public/images/cleaning/avatars/blanka.png"
 import JillianChamberlain from "@/public/images/cleaning/avatars/jilian-chemberlen.png"
 import DaniyarIrbash from "@/public/images/cleaning/avatars/daniyar-irbash.png"
 import ZamirZarifov from "@/public/images/cleaning/avatars/zamir.png"
 import SarahS from "@/public/images/cleaning/avatars/sara-s.png"
-import LuisOrtiz from "@/public/images/cleaning/avatars/luis-ortiz.png"
 import BenMichael from "@/public/images/cleaning/avatars/ben-michael.png"
 import BerkatGizatov from "@/public/images/cleaning/avatars/berkat-galizov.png"
 import SamEdwards from "@/public/images/cleaning/avatars/sam-edwards.png"
-import RosaChen from "@/public/images/cleaning/avatars/rosa-chen.png"
 import ValeriaFekete from "@/public/images/cleaning/avatars/valeria-fekketti.png"
 import HowardFleisher from "@/public/images/cleaning/avatars/howard-fleisher.png"
 import WhitneyPakui from "@/public/images/cleaning/avatars/whitney-paqui.png"
 import MedetZhanurbay from "@/public/images/cleaning/avatars/medet-zhandurbay.png"
-import WomanInTheWorld from "@/public/images/cleaning/avatars/woman-in-the-world.png"
-import BetsyBrooks from "@/public/images/cleaning/avatars/betsy-brooks.png"
 
 // Prices for couch and carpet cleaning
 export interface IItem {
@@ -63,11 +58,6 @@ export const testimonials: ITestimonial[] = [
     userName: "Sara S.",
   },
   {
-    text: "Vlad was absolutely awesome. Communication was on point and they squeezed us in last minute. He did not rush the job and took a lot of pride in making sure our couch and rug were as clean as possible. I will be using them again and referring them to friends as well. If you’re looking for quality and affordability, you found the right cleaning service!",
-    image: LuisOrtiz,
-    userName: "Luis Ortiz",
-  },
-  {
     text: "I couldn’t be happier with the cleaning service by Alicia! She did an amazing job on my living space in Playa Vista. The attention to detail was impressive, from the bathroom to the kitchen. She was professional, reliable, and left the place looking better than I expected. Highly recommend to anyone looking for a thorough and trustworthy cleaner!",
     image: BenMichael,
     userName: "Ben Michael",
@@ -86,11 +76,6 @@ export const testimonials: ITestimonial[] = [
     text: "All I can say is WOW. I was honestly blown away by how amazing Alicia is!!! We hired her for a deep preparation clean before we handed over the space. I'd never seen the residential unit this fresh and clean. Alicia was incredibly thorough and went through literally every little tiny corner of the place. The floors are sparkling. I cannot recommend her enough!! THANK YOU Alicia!!!",
     image: SamEdwards,
     userName: "Sam Edwards",
-  },
-  {
-    text: "Vlad did an amazing job cleaning two couches! They are like new!! Also timely and professional. Totally recommend 👍🏻",
-    image: RosaChen,
-    userName: "Rosa Chen",
   },
   {
     text: "It feels amazing to come home to such a clean space! The shower, the stove, the sink — everything looks spotless. Even the toothbrush cups are sparkling clean! I was especially surprised to see the water stains on the bathroom sink completely gone — I had tried to scrub them off before and thought they were there to stay I’m really happy with the results and we’ll definitely be reaching out again. Thank you so much for the great work!",
@@ -116,16 +101,6 @@ export const testimonials: ITestimonial[] = [
     text: "Amazing! Cannot recommend enough! They went above and beyond! Our place was left spotless and prices are very reasonable! We will be using them again and recommending to all friends and family. Very kind people that worked really hard to leave our place spotless!",
     image: BrigitteCotto,
     userName: "Brigitte Cotto",
-  },
-  {
-    text: "The most amazing service I have ever received. He was able to work with my budget as well, which speaks to the quality and customer service for this business if I ever need any carpet cleaning or Upholstery cleaning I will definitely use them over and over and over again. I recommend them 10×10.",
-    image: WomanInTheWorld,
-    userName: "Woman in the World",
-  },
-  {
-    text: "A+++. Vladimir went above and beyond and he was totally non-judgmental about how gross our couch had become 🫣 He was super nice, very thorough, and the couch looks amazing now. Also the prices were beyond reasonable. He also made our headboard look brand new. We will be repeat customers for sure",
-    image: BetsyBrooks,
-    userName: "Betsy Brooks",
   },
   {
     text: "Very nice and professional people, extremely attentive to the details. I’ve never seen our layout so sparkling clean, even when we’ve just settled in after deep cleaning from our property team. They did more than I asked about and quality/price is great. Also, they do carpet and upholstery cleaning. Real gem that is hard to find!",
@@ -156,11 +131,6 @@ export const testimonials: ITestimonial[] = [
     text: "Incredible work! They went above and beyond and did a phenomenal job cleaning our place! Thanks so much. Would 100% recommend.",
     image: JustinRamirez,
     userName: "Justin Ramirez",
-  },
-  {
-    text: "Thanks Vlad and Alicia a lot for your job. I’m satisfied with their work inside and outside of work. I’m especially amazed with their work on couch. God bless you!",
-    image: Dias,
-    userName: "Dias Sarbay",
   },
   {
     text: "Playa Deep Cleaning was professional, polite and did great work. I will be using them again soon and would recommend them to anyone.",
