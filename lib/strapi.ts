@@ -1,4 +1,5 @@
 import { ServiceData, StrapiResponse } from "@/app/types/serviceTypes"
+import { absolutizeMedia } from "@/lib/cms-url"
 
 /**
  * Core request helper for Strapi API
@@ -41,7 +42,8 @@ export async function strapiRequest<T>(
     throw new Error(`Strapi Error: ${res.status}`)
   }
 
-  return res.json()
+  // Media paths become full CMS URLs here, so no "/uploads/..." path reaches a page
+  return absolutizeMedia(await res.json()) as T
 }
 
 /**
@@ -171,7 +173,7 @@ export async function getSingleType<T>(contentType: string): Promise<T | null> {
     // Explicitly typing the JSON response based on the Strapi v5 structure
     const json: { data: T | null } = await res.json()
 
-    return json.data ?? null
+    return absolutizeMedia(json.data ?? null)
   } catch (error) {
     console.error(`Network Error fetching Strapi ${contentType}:`, error)
     return null

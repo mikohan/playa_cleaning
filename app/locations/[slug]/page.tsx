@@ -25,8 +25,8 @@ import { businessRef, GOOGLE_RATING } from "@/lib/business-schema"
 import { CITIES } from "@/app/data/city-pages"
 import { RelatedLinks } from "@/components/service-blocks/RelatedLinks"
 import { getJobCountsByCity, getLiveLocations } from "@/lib/get-locations"
+import { cmsUrl } from "@/lib/cms-url"
 
-const STRAPI_URL = process.env.STRAPI_URL || "https://cms.playacleaning.com"
 
 // ─────────────────────────────────────────────────────────────
 // Type Declarations for Structured Schema Data
@@ -190,7 +190,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: location.location_image?.url
-            ? `${STRAPI_URL}${location.location_image.url}`
+            ? cmsUrl(location.location_image.url)
             : "",
           width: 1200,
           height: 630,
@@ -232,7 +232,7 @@ function JsonLd({
       "@id": businessId,
       name: `House Cleaning in ${location.city_name}`,
       image: location.location_image?.url
-        ? `${STRAPI_URL}${location.location_image.url}`
+        ? cmsUrl(location.location_image.url)
         : "",
       url: pageUrl,
       description: dynamicDescription,
@@ -366,7 +366,7 @@ export default async function LocationPage({
             contextText={location.neighborhood_context}
             imageUrl={
               location.location_image?.url
-                ? `${STRAPI_URL}${location.location_image.url}`
+                ? cmsUrl(location.location_image.url)
                 : undefined
             }
           />

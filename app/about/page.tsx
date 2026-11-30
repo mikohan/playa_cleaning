@@ -8,6 +8,7 @@ import AliciaPoster from "@/public/images/cleaning/hero-3.webp"
 import { LazyVideo } from "@/components/common/LazyVideo"
 import { BreadCrumbsUniversal } from "@/components/common/BreadCrumbsUniversal"
 import { getAllServices, getSingleType } from "@/lib/strapi"
+import { cmsUrl } from "@/lib/cms-url"
 import { AboutPageData } from "../types/aboutTypes"
 import { ServiceTicker } from "@/components/common/ServiceTicker"
 import { CallToAction } from "@/components/cleaning/CallToAction"
@@ -56,7 +57,7 @@ export default async function AboutPage() {
   }
 
   // Now TypeScript knows pageData has 'title' and 'video'
-  const videoUrl = `${process.env.STRAPI_URL}${pageData.video.url}`
+  const videoUrl = cmsUrl(pageData.video.url)
   const services = await getAllServices()
   return (
     <div className="relative min-h-screen bg-background">

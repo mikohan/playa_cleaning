@@ -31,12 +31,12 @@ import { ServiceVideo } from "@/components/service-blocks/ServiceVideo"
 import { RelatedLinks } from "@/components/service-blocks/RelatedLinks"
 import { faqNode } from "@/components/service-blocks/faq-schema"
 import { fromPrice } from "@/lib/service-pricing"
+import { cmsUrl } from "@/lib/cms-url"
 
 interface Props {
   params: Promise<{ slug: string }>
 }
 
-const STRAPI_URL = process.env.STRAPI_URL || "https://cms.playacleaning.com"
 
 // ─────────────────────────────────────────────────────────────
 // Dynamic Metadata Infusion
@@ -104,7 +104,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: service.photo?.url
-            ? `${STRAPI_URL}${service.photo.url}`
+            ? cmsUrl(service.photo.url)
             : "https://playacleaning.com/og-image.jpg",
           width: 1200,
           height: 630,
@@ -120,7 +120,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [
         service.photo?.url
-          ? `${STRAPI_URL}${service.photo.url}`
+          ? cmsUrl(service.photo.url)
           : "https://playacleaning.com/og-image.jpg",
       ],
     },
@@ -160,7 +160,7 @@ export default async function ServicePage({ params }: Props) {
 
   let heroImage = isCarpetService ? HeroMeColor.src : AliciaImage.src
   if (service.photo?.url) {
-    heroImage = `${STRAPI_URL}${service.photo.url}`
+    heroImage = cmsUrl(service.photo.url)
   }
 
   // Dynamic assignment aligned directly with your configuration constants
@@ -247,7 +247,7 @@ export default async function ServicePage({ params }: Props) {
   const showIncludes = !/carpet|upholstery|commercial|post-construction/.test(slug)
 
   const video_url = service.video?.url
-    ? `${STRAPI_URL}${service.video.url}`
+    ? cmsUrl(service.video.url)
     : null
   const buttonText = service.button_text || "Get My Free Quote"
 

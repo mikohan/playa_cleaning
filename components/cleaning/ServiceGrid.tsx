@@ -5,14 +5,13 @@ import Image from "next/image"
 import { motion } from "framer-motion"
 import { ArrowUpRight, Sparkles, ChevronRight } from "lucide-react"
 import { ServiceData } from "@/app/types/serviceTypes"
+import { cmsUrl } from "@/lib/cms-url"
 
 interface ServiceGridProps {
   cityName: string
   services: ServiceData[] // Updated to accept live data
 }
 
-const STRAPI_URL =
-  process.env.NEXT_PUBLIC_STRAPI_URL || "https://cms.playacleaning.com"
 
 export default function ServiceGrid({ cityName, services }: ServiceGridProps) {
   // Take only the first 8 items for the grid
@@ -88,7 +87,7 @@ export default function ServiceGrid({ cityName, services }: ServiceGridProps) {
 
             // Resolve Strapi Image URL
             const imageUrl = service.photo?.url
-              ? `${STRAPI_URL}${service.photo.url}`
+              ? cmsUrl(service.photo.url)
               : `https://picsum.photos/id/${index + 20}/600/400`
 
             return (
