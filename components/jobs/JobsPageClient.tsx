@@ -10,8 +10,8 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   ArrowRight,
-  CalendarDays,
   CheckCircle2,
+  Fuel,
   GraduationCap,
   Phone,
   Send,
@@ -44,7 +44,7 @@ const PHONE_DISPLAY = process.env.NEXT_PUBLIC_COMPANY_PHONE || "(424) 356-2343"
 const PHONE_LINK = process.env.NEXT_PUBLIC_COMPANY_PHONE_LINK || "+14243562343"
 const TELEGRAM = "olesyavost" // Alicia's Telegram
 const TELEGRAM_LINK = `https://t.me/${TELEGRAM}`
-const BENEFIT_ICONS = [ShieldCheck, Wallet, CalendarDays, GraduationCap]
+const BENEFIT_ICONS = [ShieldCheck, Wallet, Fuel, GraduationCap]
 
 export interface JobPhoto {
   src: string

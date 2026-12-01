@@ -1,8 +1,10 @@
 export type Lang = "ru" | "en"
 
 // ── Easy-to-edit holders ──────────────────────────────────────────
-// No pay figure is published yet (Vlad, 2026-11-26). When there is one,
-// put it in benefits[1].text in both languages. If this page is reused
+// Pay (Vlad, 2026-11-30): $1,000 a week after training; training paid
+// $740 a week for 2 weeks. Extras: gas between clients, tips, review bonuses
+// (no amounts set yet). They sit in headlines, facts and benefits[1], [2]
+// in both languages. If this page is reused
 // for another city, swap "Лос-Анджелес" / "Los Angeles" in the headline,
 // the areas label and the placeholders below.
 // ───────────────────────────────────────────────────────────────────
@@ -14,13 +16,13 @@ export const COPY = {
     // quote, picked on the server and kept in a cookie. The application
     // email and analytics say which ones (A, B or C).
     headlines: [
-      "Ищем напарницу в клининг в Лос-Анджелесе",
-      "Работа в клининге в Лос-Анджелесе: W-2 и оплата каждую неделю",
-      "Постоянная работа в клининге в Лос-Анджелесе",
+      "Ищем напарницу в клининг в Лос-Анджелесе: $1,000 в неделю",
+      "Работа в клининге в Лос-Анджелесе: $1,000 в неделю, W-2",
+      "Постоянная работа в клининге в Лос-Анджелесе: $1,000 в неделю",
     ],
     sub: "Долгосрочная работа, постоянные клиенты и график на неделю вперёд.",
     cta: "Откликнуться",
-    facts: ["Оформление W-2", "Оплата каждую неделю", "Обучение с первого дня"],
+    facts: ["$1,000 в неделю после обучения", "Бензин, чаевые и бонусы", "Оформление W-2"],
     quotes: [
       "Я сама убираю каждый день и знаю, как важно заранее знать график и вовремя получать деньги. Поэтому у нас всё так и устроено.",
       "Ко мне постоянно возвращаются одни и те же клиенты. Мне нужна напарница, которой я смогу их доверить.",
@@ -34,12 +36,12 @@ export const COPY = {
         text: "Страховка от травм, оплачиваемые сверхурочные и больничные. Всё по закону.",
       },
       {
-        title: "Оплата каждую неделю",
-        text: "Гарантированная выплата раз в неделю. Точную сумму скажем на собеседовании.",
+        title: "$1,000 в неделю после обучения",
+        text: "Полная неделя, 40 часов. Выплата каждую неделю. Обучение оплачивается: $740 в неделю, 2 недели.",
       },
       {
-        title: "График на неделю вперёд",
-        text: "Ты всегда знаешь, где и когда работаешь.",
+        title: "Бензин, чаевые и бонусы",
+        text: "Компенсируем бензин на поездки между клиентами. Чаевые от клиентов и бонусы за хорошие отзывы идут сверху.",
       },
       {
         title: "Обучение с первого дня",
@@ -48,7 +50,7 @@ export const COPY = {
     ],
     photosTitle: "Так выглядит наша работа",
     requirementsTitle: "Что нужно",
-    requirements: ["Опыт работы в клининге", "Своя машина", "Полная занятость"],
+    requirements: ["Своя машина", "Полная занятость", "Опыт в клининге будет плюсом"],
     stepsTitle: "Как это работает",
     steps: [
       "Заполни форму — это займёт минуту",
@@ -87,13 +89,13 @@ export const COPY = {
   en: {
     eyebrow: "Hiring · Playa Cleaning",
     headlines: [
-      "We're hiring a house cleaner in Los Angeles",
-      "Cleaning job in Los Angeles: W-2 and weekly pay",
-      "Steady house cleaning work in Los Angeles",
+      "We're hiring a house cleaner in Los Angeles: $1,000 a week",
+      "Cleaning job in Los Angeles: $1,000 a week, W-2",
+      "Steady house cleaning work in Los Angeles: $1,000 a week",
     ],
     sub: "Long-term work with regular clients and your schedule set a week ahead.",
     cta: "Apply now",
-    facts: ["W-2 employment", "Paid every week", "Training from day one"],
+    facts: ["$1,000 a week after training", "Gas, tips and bonuses", "W-2 employment"],
     quotes: [
       "I clean homes myself every day, and I know how much it matters to know your schedule ahead and get paid on time. That's how we run things here.",
       "The same clients keep coming back to me. I need a partner I can trust them with.",
@@ -107,12 +109,12 @@ export const COPY = {
         text: "Injury insurance, paid overtime and sick days. All by the book.",
       },
       {
-        title: "Paid every week",
-        text: "Guaranteed weekly pay. We'll share the exact number at the interview.",
+        title: "$1,000 a week after training",
+        text: "Full week, 40 hours. Paid every week. Training is paid: $740 a week for 2 weeks.",
       },
       {
-        title: "Schedule a week ahead",
-        text: "You always know where and when you work.",
+        title: "Gas, tips and bonuses",
+        text: "We pay for your gas between clients. Tips from clients and bonuses for good reviews come on top.",
       },
       {
         title: "Training from day one",
@@ -122,9 +124,9 @@ export const COPY = {
     photosTitle: "What our work looks like",
     requirementsTitle: "What we're looking for",
     requirements: [
-      "House cleaning experience",
       "Your own car",
       "Full-time availability",
+      "Cleaning experience is a plus",
     ],
     stepsTitle: "How it works",
     steps: [
