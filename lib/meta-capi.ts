@@ -12,7 +12,8 @@ interface CapiUserParams {
 }
 
 interface CapiEventParams {
-  eventName: "Lead" | "Purchase"
+  /** "SubmitApplication" = a job application from /jobs (hiring ads only, never a customer lead) */
+  eventName: "Lead" | "Purchase" | "SubmitApplication"
   eventId: string
   value: number
   user: CapiUserParams
