@@ -165,6 +165,9 @@ export async function POST(req: Request) {
       payment_intent_data: {
         metadata,
         description: `Playa Cleaning ${bookingId}: ${quote.serviceLabel}, ${booking.name}`,
+        // The Stripe account is shared with Angara Steamers (prefix "ANGARA"), so card statements
+        // read "ANGARA* PLAYA CLEANING" and Playa customers recognize the charge.
+        statement_descriptor_suffix: "PLAYA CLEANING",
       },
       success_url: `${WEBSITE}/thank-you?status=paid&booking=${bookingId}`,
       cancel_url: `${WEBSITE}/booking/confirm?${quoteToParams(booking.quote).toString()}&cancelled=1`,
