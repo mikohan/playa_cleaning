@@ -12,7 +12,6 @@ import {
 import {
   BUSINESS_ID,
   BUSINESS_NAME,
-  businessNode,
 } from "@/lib/business-schema"
 
 const ORG_ID = BUSINESS_ID
@@ -124,8 +123,10 @@ export function projectJsonLd(p: Project) {
     { name: p.header, item: url },
   ]
 
+  // The business node (with its one aggregateRating) is in the site-wide
+  // JSON-LD from app/layout.tsx; nodes here point to it by @id. A second copy
+  // here gave Google "Review has multiple aggregate ratings" (Search Console).
   const graph: Record<string, unknown>[] = [
-    businessNode(),
     {
       "@type": "WebPage",
       "@id": `${url}#webpage`,
@@ -252,7 +253,6 @@ export function projectsListJsonLd(projects: Project[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      businessNode(),
       {
         "@type": "CollectionPage",
         "@id": `${url}#webpage`,

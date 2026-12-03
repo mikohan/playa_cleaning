@@ -97,17 +97,18 @@ export async function getAllProjects(): Promise<Project[]> {
   }
 }
 
+/**
+ * The job, or null when the CMS has no such job (the page answers 404).
+ * Strapi errors are not caught: when a fetch fails during a refresh, the
+ * page keeps its last good version. Catching them used to turn a short CMS
+ * hiccup into a cached 404 or a "noindex" job page (Search Console, Dec 3, 2026).
+ */
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
-  try {
-    const res = await strapiRequest<ProjectListResponse>("projects", {
-      "filters[slug][$eq]": slug,
-      ...DETAIL_PARAMS,
-    })
-    return res.data?.[0] || null
-  } catch (error) {
-    console.error("Error fetching project:", error)
-    return null
-  }
+  const res = await strapiRequest<ProjectListResponse>("projects", {
+    "filters[slug][$eq]": slug,
+    ...DETAIL_PARAMS,
+  })
+  return res.data?.[0] || null
 }
 
 export async function getProjectsByLocation(
