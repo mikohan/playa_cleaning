@@ -8,12 +8,18 @@ import { ServiceComparison } from "@/components/cleaning/ServiceComparison"
 import { CleaningPricing } from "@/components/newCleaning/CleaningPricing"
 import { ServiceScope } from "@/components/newCleaning/ServiceScope"
 import { Metadata } from "next"
+import { PRICING_MATRICES, FREQUENCY_DISCOUNTS, roundTo5 } from "@/app/data/pricing"
 import { BreadCrumbsUniversal } from "@/components/common/BreadCrumbsUniversal"
 
+// Prices in the title and description come from the price table, so they never go stale.
+// Search Console (Dec 2026): ~600 showings at position 6 with 1% clicks; a price in the title gives a reason to click.
+const ONE_TIME = PRICING_MATRICES.STANDARD["1"]["1"]
+const WEEKLY = roundTo5(ONE_TIME * (1 - FREQUENCY_DISCOUNTS.WEEKLY))
+const DEEP = PRICING_MATRICES.DEEP["1"]["1"]
+
 export const metadata: Metadata = {
-  title: "Flat-Rate House Cleaning Pricing Los Angeles",
-  description:
-    "View our transparent, flat-rate cleaning prices for Los Angeles homes. No hidden fees. See what's included in our Standard, Deep, and Move-Out cleaning packages.",
+  title: `House Cleaning Prices in Los Angeles, from $${WEEKLY}`,
+  description: `Flat prices: regular cleaning from $${WEEKLY} weekly or $${ONE_TIME} one time, deep cleaning from $${DEEP}. Supplies included, pay after the cleaning.`,
   keywords: [
     "house cleaning prices Los Angeles",
     "maid service cost LA",
