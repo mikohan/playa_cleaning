@@ -78,7 +78,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE}/locations/${slug}/${service}`
   const title = `${svc.label} in ${city.name}, CA | Playa Cleaning`
   const copy = service === "move-in-cleaning" ? city.moveIn : city.deep
-  const description = `${copy.lead} From $${fromPrice(svc.type)}, pay after the cleaning.`
+  // Google cuts descriptions near 160 characters: use only the lead's first sentence when the whole is too long (2026-12-17).
+  const tail = ` From $${fromPrice(svc.type)}, pay after the cleaning.`
+  const lead = (copy.lead + tail).length > 160 ? copy.lead.split(/(?<=\.)\s/)[0] : copy.lead
+  const description = `${lead}${tail}`
   return {
     title: { absolute: title },
     description,

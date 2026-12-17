@@ -9,7 +9,7 @@ import { faqNode } from "@/components/service-blocks/faq-schema"
 const URL = "https://playacleaning.com/guarantee"
 
 export const metadata: Metadata = {
-  title: "Our Guarantee: Free Re-Clean, Pay After | Playa Cleaning",
+  title: "Our Guarantee: Free Re-Clean, Pay After",
   description:
     "Pay after the cleaning, a free re-clean if anything was missed, insured and bonded, free cancellation a day ahead. Playa Cleaning's promises in plain words.",
   alternates: { canonical: URL },

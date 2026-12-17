@@ -57,6 +57,7 @@ const jobPosting = {
     "@type": "Place",
     address: {
       "@type": "PostalAddress",
+      streetAddress: "13163 Fountain Park Dr",
       addressLocality: "Los Angeles",
       addressRegion: "CA",
       postalCode: "90094",
@@ -113,7 +114,12 @@ export default async function JobsPage({ searchParams }: Props) {
     <div className={manrope.className}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPosting) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          ...jobPosting,
+          // Hiring is ongoing: valid 30 days ahead of each visit, set per request
+          // (Search Console asked for validThrough, 2026-12-17).
+          validThrough: new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString(),
+        }) }}
       />
       <JobsPageClient
         photos={photos}

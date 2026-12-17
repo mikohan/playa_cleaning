@@ -12,7 +12,7 @@ const minPrice = (m: PricingMatrix) =>
   Math.min(...Object.values(m).flatMap((row) => Object.values(row)))
 
 export const metadata: Metadata = {
-  title: "Same Day Cleaning Service Los Angeles | Last-Minute Maid Service",
+  title: "Same Day House Cleaning in Los Angeles",
   description:
     "Need a clean today? Playa Cleaning offers same day and last-minute house cleaning across the LA Westside, 8 am to 9 pm, 7 days a week. Rated 4.9 on Google.",
   keywords: [

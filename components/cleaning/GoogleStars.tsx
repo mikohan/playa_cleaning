@@ -47,7 +47,7 @@ function GoogleStars({
         ))}
       </div>
       <div className={cn(font, "font-bold tracking-wider")}>
-        {rat} {text}/5
+        {rat} {`${text}/5`}
       </div>
     </div>
   )
