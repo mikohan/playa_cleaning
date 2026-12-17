@@ -5,14 +5,17 @@ import { Star } from "lucide-react"
 import { BreadCrumbsUniversal } from "@/components/common/BreadCrumbsUniversal"
 import { CalculatorCTA } from "@/components/newCleaning/CalculatorCTA"
 import { testimonials } from "@/app/data/data"
-import { GOOGLE_RATING } from "@/lib/google-rating"
+import { getGoogleReviews } from "@/lib/google-reviews"
 
 const URL = "https://playacleaning.com/reviews"
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const GOOGLE_RATING = await getGoogleReviews()
+  return {
   title: `Playa Cleaning Reviews: ${GOOGLE_RATING.ratingValue} on Google`,
   description: `Read what customers say about Playa Cleaning: rated ${GOOGLE_RATING.ratingValue} from ${GOOGLE_RATING.reviewCount} Google reviews. Real reviews from homes on the LA Westside.`,
   alternates: { canonical: URL },
+  }
 }
 
 // Where the reviews live (the reviews below are copied from Google)
@@ -22,7 +25,8 @@ const SOURCES = [
   { label: "Nextdoor", href: "https://nextdoor.com/pages/playa-cleaning-playa-vista-ca/" },
 ]
 
-export default function ReviewsPage() {
+export default async function ReviewsPage() {
+  const GOOGLE_RATING = await getGoogleReviews()
   return (
     <main className="pb-10">
       <BreadCrumbsUniversal />

@@ -8,9 +8,10 @@ import { AvatarGroup } from "./AvatarGroup"
 import { CleaningModal } from "../common/CleaningModal"
 import { ModalVideo } from "../common/ModalVideo"
 import { RoughNotation, RoughNotationGroup } from "react-rough-notation"
-import { GOOGLE_RATING } from "@/lib/google-rating"
+import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider"
 
 export function HeroImage() {
+  const GOOGLE_RATING = useGoogleReviews()
   return (
     <section className="bg-gradient relative pt-8 md:pt-20 md:pb-32">
       <div className="absolute bottom-0 left-0 -z-10 h-[30%] w-full bg-linear-360 from-top-blur/50 to-background"></div>

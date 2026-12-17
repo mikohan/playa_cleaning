@@ -8,9 +8,10 @@ import { CleaningModal } from "../common/CleaningModal"
 import { ModalVideo } from "../common/ModalVideo"
 import { RoughNotation, RoughNotationGroup } from "react-rough-notation"
 import { WaveDividerBottom } from "../common/WaveDividerBottom"
-import { GOOGLE_RATING } from "@/lib/google-rating"
+import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider"
 
 export function HeroImageGemini() {
+  const GOOGLE_RATING = useGoogleReviews()
   return (
     <section className="relative overflow-hidden pt-12 pb-20 md:pt-24 md:pb-32">
       {/* Background Gradient Detail */}

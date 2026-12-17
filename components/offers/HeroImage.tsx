@@ -1,3 +1,4 @@
+"use client"
 import { CheckCircle2, XCircle, Clock, Star, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -5,7 +6,7 @@ import AliciaImage from "@/public/images/cleaning/hero-4.webp"
 import { GoogleStars } from "../cleaning/GoogleStars"
 import { CleaningModal } from "@/components/common/CleaningModal"
 import { LogoTicker } from "../cleaning/LogoTicker"
-import { GOOGLE_RATING } from "@/lib/google-rating"
+import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider"
 interface ServiceSection {
   category: string
   items: string[]
@@ -31,6 +32,7 @@ interface WhatIncludedProps {
 }
 
 export function HeroImage({ data }: WhatIncludedProps) {
+  const GOOGLE_RATING = useGoogleReviews()
   return (
     <section className="bg-background text-foreground transition-colors duration-300">
       {/* 1. Breadcrumbs */}

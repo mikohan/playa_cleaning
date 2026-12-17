@@ -9,6 +9,8 @@ import "lenis/dist/lenis.css"
 
 import { cn } from "@/lib/utils"
 import { businessNode } from "@/lib/business-schema"
+import { getGoogleReviews } from "@/lib/google-reviews"
+import { GoogleReviewsProvider } from "@/components/common/GoogleReviewsProvider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/common/Navbar"
 import { Footer } from "@/components/common/Footer"
@@ -86,12 +88,6 @@ async function getGlobalData() {
   }
 }
 
-// The business node is printed on every page; pages refer to it by @id
-const businessJsonLd = {
-  "@context": "https://schema.org",
-  ...businessNode(),
-}
-
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -99,6 +95,10 @@ export default async function RootLayout({
 }>) {
   // Fetch both datasets once
   const { services, locations } = await getGlobalData()
+  // Live Google rating + review count, asked once a day (lib/google-reviews.ts)
+  const googleReviews = await getGoogleReviews()
+  // The business node is printed on every page; pages refer to it by @id
+  const businessJsonLd = { "@context": "https://schema.org", ...businessNode(googleReviews) }
 
   return (
     <html
@@ -119,6 +119,7 @@ export default async function RootLayout({
         <GoogleTagManager gtmId={gtmId} />
         <MetaTestLink />
         <UtmCapture />
+        <GoogleReviewsProvider value={googleReviews}>
         <ThemeProvider>
           <main>
             {/* Pass both to Navbar for the "Services" and "Locations" dropdowns */}
@@ -128,6 +129,7 @@ export default async function RootLayout({
             <ToastContainer theme="colored" />
           </main>
         </ThemeProvider>
+        </GoogleReviewsProvider>
       </body>
     </html>
   )

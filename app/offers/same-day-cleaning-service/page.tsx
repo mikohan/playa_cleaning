@@ -4,7 +4,7 @@ import { LocationTicker } from "@/components/cleaning/LocationTicker"
 import { Metadata } from "next"
 import { CleaningModal } from "@/components/common/CleaningModal"
 import Image from "next/image"
-import { GOOGLE_RATING } from "@/lib/business-schema"
+import { getGoogleReviews } from "@/lib/google-reviews"
 import { PRICING_ADDONS, PRICING_MATRICES, PricingMatrix } from "@/app/data/pricing"
 
 // Lowest one-time price in a matrix: the same numbers the calculator uses
@@ -50,7 +50,8 @@ export const metadata: Metadata = {
   },
 }
 
-const SameDayCleaningPage = () => {
+const SameDayCleaningPage = async () => {
+  const GOOGLE_RATING = await getGoogleReviews()
   const phoneFormatted = process.env.NEXT_PUBLIC_COMPANY_PHONE || "(424) 356-2343"
   const phoneRaw = process.env.NEXT_PUBLIC_COMPANY_PHONE_LINK || "+14243562343"
 

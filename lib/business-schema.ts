@@ -27,7 +27,7 @@ export const SAME_AS = [
 export const businessRef = { "@id": BUSINESS_ID }
 
 /** The business node, same on every page */
-export function businessNode() {
+export function businessNode(rating: { ratingValue: string; reviewCount: string } = GOOGLE_RATING) {
   return {
     "@type": "HomeAndConstructionBusiness",
     "@id": BUSINESS_ID,
@@ -66,8 +66,8 @@ export function businessNode() {
     },
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: GOOGLE_RATING.ratingValue,
-      reviewCount: GOOGLE_RATING.reviewCount,
+      ratingValue: rating.ratingValue,
+      reviewCount: rating.reviewCount,
       bestRating: "5",
     },
     sameAs: SAME_AS,

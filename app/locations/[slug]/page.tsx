@@ -21,7 +21,8 @@ import GoogleMap from "@/components/common/GoogleMap"
 import { BreadCrumbsUniversal } from "@/components/common/BreadCrumbsUniversal"
 import { getProjectsByLocation } from "@/lib/projects"
 import { RecentJobs } from "@/components/projects/RecentJobs"
-import { businessRef, GOOGLE_RATING } from "@/lib/business-schema"
+import { businessRef } from "@/lib/business-schema"
+import { getGoogleReviews } from "@/lib/google-reviews"
 import { CITIES } from "@/app/data/city-pages"
 import { RelatedLinks } from "@/components/service-blocks/RelatedLinks"
 import { getJobCountsByCity, getLiveLocations } from "@/lib/get-locations"
@@ -165,6 +166,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Title and description say what people search for: the service + the city
   const pageTitle = `House & Deep Cleaning in ${location.city_name}`
   const title = `${pageTitle} | Playa Cleaning`
+  const GOOGLE_RATING = await getGoogleReviews()
   const description = `House cleaning in ${location.city_name}: deep cleaning, regular cleaning and move-in/move-out cleaning by Alicia. Rated ${GOOGLE_RATING.ratingValue} on Google. Get a free quote.`
   const url = `https://playacleaning.com/locations/${slug}`
 

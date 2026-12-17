@@ -1,9 +1,11 @@
+"use client"
 import Link from "next/link"
 import { ShieldCheck, RotateCcw, Wallet, Star } from "lucide-react"
-import { GOOGLE_RATING } from "@/lib/google-rating"
+import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider"
 
 /** The four promises, each linking to the page that proves it */
 export function TrustStrip() {
+  const GOOGLE_RATING = useGoogleReviews()
   const items = [
     { icon: Wallet, title: "Pay after the cleaning", text: "Nothing to pay up front.", href: "/guarantee" },
     { icon: RotateCcw, title: "Free re-clean", text: "Missed a spot? Tell us within 24 hours.", href: "/guarantee" },
