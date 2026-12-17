@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     canonical: "https://playacleaning.com/services",
   },
   keywords:
-    "cleaning services los angeles, professional cleaners la, house cleaning service, maid service near me, office cleaning company, technical upholstery cleaning, deep cleaning solutions, eco friendly cleaners",
+    "cleaning services los angeles, professional cleaners la, house cleaning service, house cleaning near me, office cleaning company, technical upholstery cleaning, deep cleaning solutions, eco friendly cleaners",
   other: {
     "geo.region": "US-CA",
     "geo.placename": "Los Angeles",

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Get an instant price for your residential deep cleaning in Los Angeles. Select your layout to view our flat-rate pricing for standard upkeep and intensive home prep cleans.",
   keywords: [
     "cleaning calculator LA",
-    "maid service price estimator",
+    "house cleaning price estimator",
     "house cleaning cost Los Angeles",
     "Playa Cleaning pricing",
     "Playa Cleaning quote",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Instant Home Cleaning Calculator | Playa Cleaning",
     description:
-      "Calculate your cleaning cost in seconds. Transparent, flat-rate pricing for professional maid services in Los Angeles.",
+      "Calculate your cleaning cost in seconds. Transparent, flat-rate pricing for house cleaning in Los Angeles.",
     url: "https://playacleaning.com/cleaning-calculator",
     siteName: "Playa Cleaning",
     images: [

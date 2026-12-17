@@ -82,8 +82,8 @@ const SameDayCleaningPage = async () => {
               </h1>
 
               <p className="max-w-lg text-xl leading-relaxed text-muted-foreground">
-                Professional Same Day House Cleaning and Last-Minute Maid
-                Service for Residential Resets in Los Angeles.
+                Same day and last-minute house cleaning for homes and
+                apartments in Los Angeles.
               </p>
 
               <div className="flex flex-col gap-4 sm:flex-row">
@@ -165,7 +165,7 @@ const SameDayCleaningPage = async () => {
               {
                 title: "Standard Same Day",
                 price: `From $${minPrice(PRICING_MATRICES.STANDARD)}`,
-                desc: "A fast, systematic refresh of all living areas by our same day maid service.",
+                desc: "A fast, systematic refresh of all living areas by our same day cleaning team.",
               },
               {
                 title: "Same Day Deep Cleaning Service",
@@ -282,7 +282,7 @@ const SameDayCleaningPage = async () => {
                 Ready for the Reset?
               </h2>
               <p className="mx-auto max-w-xl text-xl text-white/80">
-                Book a same day maid service rated {GOOGLE_RATING.ratingValue} on Google.
+                Book same day house cleaning rated {GOOGLE_RATING.ratingValue} on Google.
                 Calculate your price and request your slot in 60 seconds.
               </p>
               <div className="flex flex-col justify-center gap-6 pt-4 sm:flex-row">

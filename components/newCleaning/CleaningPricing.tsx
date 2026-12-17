@@ -38,7 +38,7 @@ export function CleaningPricing({ titleAs: Title = "h2" }: { titleAs?: "h1" | "h
             <CalendarDays size={14} /> Subscription Maintenance
           </div>
           <Title className="mt-6 text-3xl font-bold tracking-tighter [word-spacing:0.15em] md:text-5xl">
-            Regular <span className="text-primary-blue">Maid</span> Plans
+            Regular <span className="text-primary-blue">Cleaning</span> Plans
           </Title>
           {/* The Round Image with Double Border */}
           <div className="absolute hidden md:-top-8 md:right-1/5 md:block md:h-24 md:w-24">

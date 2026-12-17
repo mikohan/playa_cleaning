@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Top-rated professional house cleaning and upholstery steaming in Los Angeles. Flat-rate pricing, eco-friendly products, and background-checked cleaners. Book your home cleaning in 60 seconds!",
   keywords: [
     "house cleaning Los Angeles",
-    "maid service LA",
+    "house cleaning LA",
     "upholstery cleaning Los Angeles",
     "apartment cleaning LA",
     "deep cleaning services",

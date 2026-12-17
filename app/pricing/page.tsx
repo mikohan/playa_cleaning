@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description: `Flat prices: regular cleaning from $${WEEKLY} weekly or $${ONE_TIME} one time, deep cleaning from $${DEEP}. Supplies included, pay after the cleaning.`,
   keywords: [
     "house cleaning prices Los Angeles",
-    "maid service cost LA",
+    "house cleaning cost LA",
     "flat rate cleaning Los Angeles",
     "deep cleaning price estimator",
     "move out cleaning cost",

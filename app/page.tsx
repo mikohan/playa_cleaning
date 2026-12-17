@@ -22,14 +22,15 @@ import { FAQ_DATA } from "@/app/data/home-faq"
 // 1. WORLD-CLASS SEO METADATA STATIC PAYLOAD
 // ─────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  title: "Premium Maid Services & Residential Cleaning Los Angeles",
+  // "Cleaning" over "maid": Search Console showed 70x more searches with "cleaning" (Dec 17, 2026)
+  title: "House Cleaning in Los Angeles | Playa Cleaning",
   description:
-    "Meticulous, reliable, and pet-safe residential house cleaning services across Los Angeles. Experience luxury-tier maid services tailored to your home from Alicia at Playa Cleaning.",
+    "House cleaning on the LA Westside by Alicia and her team: regular, deep and move-out cleaning. Flat prices, supplies included, pay after the cleaning.",
   keywords: [
-    "maid service Los Angeles",
+    "house cleaning Los Angeles",
     "residential house cleaning LA",
     "Playa Vista home cleaning",
-    "premium maid cleaning service",
+    "house cleaning service",
     "apartment deep cleaning service",
     "reliable cleaning company West LA",
     "luxury house cleaning services",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Premium Maid Services & Residential Cleaning Los Angeles | Playa Cleaning",
+      "House Cleaning in Los Angeles | Playa Cleaning",
     description:
       "Meticulous, eco-friendly, and kid-safe professional residential cleaning services across Greater LA. Experience absolute attention to detail with Alicia.",
     url: "https://playacleaning.com",
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
         url: "https://playacleaning.com/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Playa Cleaning Premium Residential Maid Services Los Angeles",
+        alt: "Playa Cleaning house cleaning in Los Angeles",
       },
     ],
     locale: "en_US",
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Premium Residential Maid Services Los Angeles",
+    title: "House Cleaning in Los Angeles | Playa Cleaning",
     description:
       "Meticulous, reliable, and pet-safe professional home cleaning across Los Angeles with Alicia.",
     images: ["https://playacleaning.com/og-image.jpg"],
@@ -109,7 +110,7 @@ export default async function Page() {
       ? services.map((svc) => svc.name)
       : [
           "Residential House Cleaning",
-          "Premium Maid Services",
+          "Regular House Cleaning",
           "Deep Cleaning Services",
           "Apartment Cleaning",
           "Move In Move Out Cleaning",
